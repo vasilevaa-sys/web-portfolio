@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ДентаЛайн — семейная стоматология и онлайн-запись (демо)</title>
+  <meta name="description" content="Демо-сайт семейной стоматологии: фильтр прайса по направлениям, выбор врача и свободного времени, аккордеон вопросов.">
+  <style>
+    :root {
+      --bg: #fafcfc;
+      --surface: #ffffff;
+      --soft: #edf5f4;
+      --ink: #12313a;
+      --muted: #4b656d;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --line: #d4e3e1;
+      --radius: 12px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(100% - 32px, 1140px); margin-inline: auto; }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 252, 252, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14.5px;
+    }
+    .nav a { text-decoration: none; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-soft { background: var(--soft); color: var(--ink); border-color: var(--line); }
+    .btn-soft:hover { border-color: var(--accent); }
+    .btn-sm { padding: 8px 16px; font-size: 14px; }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 56px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3.8vw, 3.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin: 18px 0 0;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      margin: 26px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .hero-notes li { display: inline-flex; align-items: center; gap: 7px; }
+    .hero-notes svg { color: var(--accent); }
+    .hero-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-soft {
+      background: var(--soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+    }
+    .sec-sub {
+      margin: 8px 0 28px;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Filter chips + price list */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .price-list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .price-item {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .price-item:last-child { border-bottom: 0; }
+    .price-item small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .price-item strong { color: var(--accent-dark); white-space: nowrap; }
+
+    /* Doctors + slots */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .doc-card.is-selected {
+      border-color: var(--accent);
+      box-shadow: 0 10px 26px -14px rgba(15, 118, 110, 0.35);
+    }
+    .doc-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .doc-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .doc-card h3 { margin: 0; font-size: 17px; line-height: 1.25; }
+    .doc-role { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
+    .doc-exp { margin: 0; font-size: 14px; color: var(--muted); }
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .slot-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .slot-btn:hover { border-color: var(--accent); }
+    .slot-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Appointment + FAQ */
+    .split-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .form-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .picked-slot {
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--soft);
+      font-size: 14px;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg);
+    }
+    .status {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.is-ok { display: block; background: #eaf6ee; color: #165b33; border: 1px solid #b8dfc6; }
+    .status.is-err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    summary {
+      font-weight: 600;
+      font-size: 15.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 20px; color: var(--accent); font-weight: 500; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+
+    /* Portfolio footer bar */
+    .demo-bar {
+      background: var(--ink);
+      color: #dce9eb;
+      padding: 14px 0;
+      font-size: 14px;
+    }
+    .demo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-bar a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+    }
+    .demo-bar a:hover { background: rgba(255, 255, 255, 0.12); }
+
+    @media (max-width: 920px) {
+      .hero-grid, .doctors-grid, .split-bottom { grid-template-columns: 1fr; }
+      .nav a:not(.btn) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .form-box, .doc-card { padding: 18px; }
+      .price-item { flex-direction: column; gap: 4px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
+        </span>
+        <span>ДентаЛайн</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#prices">Цены</a>
+        <a href="#doctors">Врачи и запись</a>
+        <a href="#faq">Вопросы</a>
+        <a class="btn btn-primary btn-sm" href="#appointment">Записаться</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Спокойная стоматология для взрослых и детей — с понятной ценой до лечения</h1>
+          <p>На первом визите врач делает осмотр, показывает снимки на экране и составляет подробный план с фиксированной стоимостью каждого этапа.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#doctors">Выбрать врача и время</a>
+            <a class="btn btn-soft" href="#prices">Посмотреть прайс</a>
+          </div>
+          <ul class="hero-notes">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>Безболезненная анестезия</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>План лечения на руки</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>Документы на вычет 13%</li>
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <img src="../../assets/clinic-hero.jpg" alt="Светлый кабинет семейной стоматологии в скандинавском стиле" width="1280" height="720">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="prices">
+      <div class="container">
+        <h2 class="sec-title">Прайс-лист «под ключ»</h2>
+        <p class="sec-sub">В указанную стоимость уже входят осмотр, анестезия и расходные материалы — без скрытых доплат в кресле.</p>
+
+        <div class="filters" role="group" aria-label="Фильтр прайса по направлениям">
+          <button class="filter-btn is-active" type="button" data-filter="all">Все направления</button>
+          <button class="filter-btn" type="button" data-filter="therapy">Терапия</button>
+          <button class="filter-btn" type="button" data-filter="hygiene">Профгигиена</button>
+          <button class="filter-btn" type="button" data-filter="implant">Имплантация</button>
+          <button class="filter-btn" type="button" data-filter="ortho">Ортодонтия</button>
+          <button class="filter-btn" type="button" data-filter="kids">Детский приём</button>
+        </div>
+
+        <div class="price-list" id="priceList"></div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="doctors">
+      <div class="container">
+        <h2 class="sec-title">Выберите врача и удобное время</h2>
+        <p class="sec-sub">Нажмите на свободный слот — он автоматически подставится в форму записи ниже.</p>
+
+        <div class="doctors-grid">
+          <article class="doc-card" data-doc="Анна Соколова">
+            <div class="doc-head">
+              <div class="doc-avatar" aria-hidden="true">АС</div>
+              <div>
+                <h3>Анна Соколова</h3>
+                <p class="doc-role">Стоматолог-терапевт</p>
+              </div>
+            </div>
+            <p class="doc-exp">Стаж 11 лет. Лечение кариеса под микроскопом, эстетическая реставрация и бережная профгигиена.</p>
+            <div class="slots">
+              <button class="slot-btn" type="button" data-slot="Анна Соколова · Завтра 10:30">Завтра 10:30</button>
+              <button class="slot-btn" type="button" data-slot="Анна Соколова · Завтра 14:00">Завтра 14:00</button>
+              <button class="slot-btn" type="button" data-slot="Анна Соколова · Послезавтра 18:30">Послезавтра 18:30</button>
+            </div>
+          </article>
+
+          <article class="doc-card" data-doc="Илья Морозов">
+            <div class="doc-head">
+              <div class="doc-avatar" aria-hidden="true">ИМ</div>
+              <div>
+                <h3>Илья Морозов</h3>
+                <p class="doc-role">Хирург-имплантолог</p>
+              </div>
+            </div>
+            <p class="doc-exp">Стаж 14 лет. Атравматичное удаление зубов мудрости, одномоментная имплантация и костная пластика.</p>
+            <div class="slots">
+              <button class="slot-btn" type="button" data-slot="Илья Морозов · Завтра 12:00">Завтра 12:00</button>
+              <button class="slot-btn" type="button" data-slot="Илья Морозов · Послезавтра 10:00">Послезавтра 10:00</button>
+              <button class="slot-btn" type="button" data-slot="Илья Морозов · Послезавтра 17:00">Послезавтра 17:00</button>
+            </div>
+          </article>
+
+          <article class="doc-card" data-doc="Елена Громова">
+            <div class="doc-head">
+              <div class="doc-avatar" aria-hidden="true">ЕГ</div>
+              <div>
+                <h3>Елена Громова</h3>
+                <p class="doc-role">Ортодонт · детский приём</p>
+              </div>
+            </div>
+            <p class="doc-exp">Стаж 9 лет. Исправление прикуса на элайнерах и брекетах, адаптация детей к первому визиту без слёз.</p>
+            <div class="slots">
+              <button class="slot-btn" type="button" data-slot="Елена Громова · Завтра 16:00">Завтра 16:00</button>
+              <button class="slot-btn" type="button" data-slot="Елена Громова · Послезавтра 13:30">Послезавтра 13:30</button>
+              <button class="slot-btn" type="button" data-slot="Елена Громова · Послезавтра 18:30">Послезавтра 18:30</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="appointment">
+      <div class="container split-bottom">
+        <form class="form-box" id="apptForm" novalidate>
+          <h2 class="sec-title" style="font-size: 24px; margin-bottom: 12px;">Запись на приём</h2>
+          <div class="picked-slot" id="pickedSlot">Слот не выбран — можно выбрать врача выше или оставить заявку на подбор времени.</div>
+          <div class="field">
+            <label for="patientName">Имя и фамилия</label>
+            <input id="patientName" type="text" placeholder="Например, Ольга Петрова" required>
+          </div>
+          <div class="field">
+            <label for="patientPhone">Телефон</label>
+            <input id="patientPhone" type="tel" placeholder="+7 (900) 000-00-00" required>
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" type="submit">Подтвердить запись</button>
+          <div class="status" id="apptStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <div id="faq">
+          <h2 class="sec-title" style="font-size: 24px; margin-bottom: 16px;">Частые вопросы</h2>
+          <div class="faq">
+            <details open>
+              <summary>Будет ли больно во время лечения?</summary>
+              <p>Используем аппликационную гель-заморозку перед уколом и современные карпульные анестетики — дискомфорт сведён к минимуму даже при сложном удалении.</p>
+            </details>
+            <details>
+              <summary>Какая гарантия на пломбы и импланты?</summary>
+              <p>На терапевтические реставрации действует гарантия 2 года, на имплантаты — пожизненная гарантия производителя и 5 лет клинической гарантии на ортопедию при регулярной профгигиене.</p>
+            </details>
+            <details>
+              <summary>Можно ли оформить налоговый вычет 13%?</summary>
+              <p>Да, после оплаты выдаём договор, лицензию и справку для налоговой — возврат можно оформить онлайн через личный кабинет ФНС.</p>
+            </details>
+            <details>
+              <summary>Цена после осмотра не вырастет неожиданно?</summary>
+              <p>Мы фиксируем план лечения на бумаге с ценой каждого этапа. Если в процессе обнаружится скрытый дефект, сначала покажем снимок и согласуем решение.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-bar">
+    <div class="container demo-bar-inner">
+      <span>Демо-проект «ДентаЛайн» из портфолио веб-разработчика (запись работает в тестовом режиме).</span>
+      <a href="../../index.html">← Вернуться в портфолио</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const prices = [
+        { cat: 'therapy', name: 'Консультация и план лечения', note: 'Осмотр, фотопротокол и подробный расчёт', cost: '1 200 ₽' },
+        { cat: 'therapy', name: 'Лечение кариеса под ключ', note: 'Анестезия, коффердам, световая пломба', cost: '6 900 ₽' },
+        { cat: 'therapy', name: 'Эндодонтия (лечение канала)', note: 'Работа под увеличением, контроль рентгеном', cost: 'от 9 500 ₽' },
+        { cat: 'hygiene', name: 'Комплексная профгигиена AirFlow', note: 'Ультразвук, снятие налёта, полировка, фтор', cost: '5 400 ₽' },
+        { cat: 'implant', name: 'Имплант под ключ (Корея)', note: 'Установка, формирователь десны, контроль КТ', cost: '38 000 ₽' },
+        { cat: 'implant', name: 'Коронка из диоксида циркония', note: 'Индивидуальный абатмент и фиксация', cost: '29 000 ₽' },
+        { cat: 'ortho', name: 'Диагностика прикуса и 3D-сканирование', note: 'Цифровая модель улыбки до начала лечения', cost: '4 500 ₽' },
+        { cat: 'ortho', name: 'Лечение на самолигирующих брекетах', note: 'Фиксация системы на 1 челюсть', cost: '48 000 ₽' },
+        { cat: 'kids', name: 'Адаптационный визит для ребёнка', note: 'Знакомство с врачом в игровой форме', cost: '1 500 ₽' },
+        { cat: 'kids', name: 'Герметизация фиссур (1 зуб)', note: 'Защита постоянных зубов от кариеса', cost: '2 800 ₽' }
+      ];
+
+      const priceList = document.getElementById('priceList');
+      const renderPrices = (filter) => {
+        const items = filter === 'all' ? prices : prices.filter((p) => p.cat === filter);
+        priceList.innerHTML = items.map((item) => (
+          `<div class="price-item"><div><span>${item.name}</span><small>${item.note}</small></div><strong class="tabular">${item.cost}</strong></div>`
+        )).join('');
+      };
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          renderPrices(btn.dataset.filter);
+        });
+      });
+      renderPrices('all');
+
+      // Doctor slot picker
+      const pickedSlot = document.getElementById('pickedSlot');
+      let currentSlot = '';
+
+      document.querySelectorAll('.slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.slot-btn').forEach((b) => b.classList.remove('is-active'));
+          document.querySelectorAll('.doc-card').forEach((c) => c.classList.remove('is-selected'));
+          btn.classList.add('is-active');
+          btn.closest('.doc-card').classList.add('is-selected');
+          currentSlot = btn.dataset.slot;
+          pickedSlot.textContent = `Выбран приём: ${currentSlot}`;
+          document.getElementById('appointment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Appointment form
+      const form = document.getElementById('apptForm');
+      const status = document.getElementById('apptStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('patientName').value.trim();
+        const phone = document.getElementById('patientPhone').value.replace(/\D/g, '');
+        if (!name || phone.length < 10) {
+          status.className = 'status is-err';
+          status.textContent = 'Укажите имя и корректный номер телефона (не менее 10 цифр).';
+          return;
+        }
+        status.className = 'status is-ok';
+        status.textContent = `Запись отправлена (демо): ${name}${currentSlot ? ` — ${currentSlot}` : ''}. Администратор подтвердит визит по телефону.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

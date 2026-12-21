@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>МоторЦех — автосервис и детейлинг с калькулятором визита (демо)</title>
+  <meta name="description" content="Демо-сайт автосервиса и детейлинг-студии: табы прайса, расчёт стоимости и времени работ по классу авто, онлайн-запись в бокс.">
+  <style>
+    :root {
+      --bg: #121519;
+      --surface: #1b2026;
+      --surface-2: #222831;
+      --ink: #f3f5f7;
+      --muted: #9aa4b2;
+      --accent: #ea580c;
+      --accent-hover: #f97316;
+      --line: #2d3540;
+      --ok: #22c55e;
+      --radius: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { width: min(100% - 32px, 1140px); margin-inline: auto; }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(18, 21, 25, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #fff;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14.5px;
+    }
+    .nav a { text-decoration: none; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-sm { padding: 8px 14px; font-size: 14px; }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 40px;
+      align-items: center;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.1rem, 4vw, 3.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+    .hero p {
+      margin: 18px 0 0;
+      font-size: 17px;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .hero-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 28px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .hero-specs strong { display: block; color: var(--ink); font-size: 17px; }
+    .hero-media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+    }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .sec-sub {
+      margin: 8px 0 28px;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Price tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .price-table {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .price-line {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) auto auto;
+      gap: 16px 28px;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+    }
+    .price-line:last-child { border-bottom: 0; }
+    .price-line span.desc { display: block; font-size: 13px; color: var(--muted); }
+    .price-line .time { font-size: 14px; color: var(--muted); white-space: nowrap; }
+    .price-line .cost { font-weight: 700; white-space: nowrap; }
+
+    /* Visit calculator */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .class-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .class-input { position: absolute; opacity: 0; pointer-events: none; }
+    .class-label {
+      padding: 9px 15px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .class-input:checked + .class-label {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+    .class-input:focus-visible + .class-label { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .service-list { display: grid; gap: 10px; }
+    .svc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .svc-row:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(234, 88, 12, 0.1);
+    }
+    .svc-left { display: flex; align-items: center; gap: 10px; font-size: 14.5px; }
+    .svc-left input { accent-color: var(--accent); width: 17px; height: 17px; margin: 0; }
+    .svc-right { font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+    .booking-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+    .summary-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 18px;
+    }
+    .total-sum { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
+    .total-time { font-size: 14.5px; color: #fdba74; font-weight: 600; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--bg);
+    }
+    .picked-list {
+      margin: 0 0 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .status {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 7px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.is-ok {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #bbf7d0;
+    }
+    .status.is-err {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    /* Portfolio footer bar */
+    .demo-bar {
+      background: #0b0d10;
+      border-top: 1px solid var(--line);
+      padding: 14px 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .demo-bar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .demo-bar a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .demo-bar a:hover { border-color: var(--ink); }
+
+    @media (max-width: 920px) {
+      .hero-grid, .calc-layout { grid-template-columns: 1fr; }
+      .nav a:not(.btn) { display: none; }
+    }
+    @media (max-width: 560px) {
+      .price-line { grid-template-columns: 1fr auto; }
+      .price-line .time { grid-column: 1 / -1; }
+      .panel, .booking-box { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        </span>
+        <span>МоторЦех</span>
+      </a>
+      <nav class="nav" aria-label="Навигация">
+        <a href="#prices">Прайс-лист</a>
+        <a href="#booking">Калькулятор визита</a>
+        <a class="btn btn-primary btn-sm" href="#booking">Записаться в бокс</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Точный ремонт и детейлинг без навязанных работ</h1>
+          <p>Перед началом присылаем видео осмотра на подъёмнике и фиксируем смету. Работаем с иномарками и кроссоверами, отдаём машину точно в согласованный час.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#booking">Рассчитать визит</a>
+            <a class="btn btn-ghost" href="#prices">Открыть прайс</a>
+          </div>
+          <div class="hero-specs">
+            <div><strong class="tabular">4 бокса</strong><span>тёплый чистый цех</span></div>
+            <div><strong class="tabular">Ежедневно</strong><span>09:00 – 21:00</span></div>
+            <div><strong class="tabular">12 мес.</strong><span>гарантия на работы</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="../../assets/auto-hero.jpg" alt="Чистый бокс детейлинг-студии и автосервиса" width="1280" height="720">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="prices">
+      <div class="container">
+        <h2 class="sec-title">Прайс-лист по направлениям</h2>
+        <p class="sec-sub">Базовые цены работ для седана. Точный расчёт с учётом класса автомобиля — в калькуляторе ниже.</p>
+
+        <div class="tabs" role="tablist" aria-label="Категории услуг">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-cat="to">ТО и диагностика</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-cat="chassis">Ходовая и тормоза</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-cat="detail">Детейлинг и защита</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-cat="tires">Шиномонтаж</button>
+        </div>
+
+        <div class="price-table" id="priceTable"></div>
+      </div>
+    </section>
+
+    <section class="section" id="booking">
+      <div class="container">
+        <h2 class="sec-title">Калькулятор визита и онлайн-запись</h2>
+        <p class="sec-sub">Выберите класс авто и нужные услуги — посчитаем сумму и длительность работ, чтобы сразу забронировать удобное окно.</p>
+
+        <div class="calc-layout">
+          <div class="panel">
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Класс автомобиля</div>
+            <div class="class-group">
+              <input class="class-input" type="radio" name="carClass" id="cSedan" value="1" data-name="Седан / хэтчбек" checked>
+              <label class="class-label" for="cSedan">Седан / хэтчбек</label>
+              <input class="class-input" type="radio" name="carClass" id="cCross" value="1.18" data-name="Кроссовер">
+              <label class="class-label" for="cCross">Кроссовер (+18%)</label>
+              <input class="class-input" type="radio" name="carClass" id="cSuv" value="1.35" data-name="Внедорожник">
+              <label class="class-label" for="cSuv">Внедорожник (+35%)</label>
+            </div>
+
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Выберите услуги</div>
+            <div class="service-list" id="serviceList">
+              <label class="svc-row">
+                <span class="svc-left"><input type="checkbox" data-price="3200" data-hours="1.5" data-label="Плановое ТО (масло и 3 фильтра)" checked><span>Плановое ТО (масло и 3 фильтра)</span></span>
+                <span class="svc-right tabular">3 200 ₽ · 1,5 ч</span>
+              </label>
+              <label class="svc-row">
+                <span class="svc-left"><input type="checkbox" data-price="1800" data-hours="0.7" data-label="Компьютерная диагностика"><span>Компьютерная диагностика</span></span>
+                <span class="svc-right tabular">1 800 ₽ · 0,7 ч</span>
+              </label>
+              <label class="svc-row">
+                <span class="svc-left"><input type="checkbox" data-price="2600" data-hours="1.0" data-label="Замена тормозных колодок (ось)"><span>Замена тормозных колодок (ось)</span></span>
+                <span class="svc-right tabular">2 600 ₽ · 1 ч</span>
+              </label>
+              <label class="svc-row">
+                <span class="svc-left"><input type="checkbox" data-price="8500" data-hours="3.5" data-label="Химчистка салона с сушкой"><span>Химчистка салона с сушкой</span></span>
+                <span class="svc-right tabular">8 500 ₽ · 3,5 ч</span>
+              </label>
+              <label class="svc-row">
+                <span class="svc-left"><input type="checkbox" data-price="14000" data-hours="5.0" data-label="Восстановительная полировка кузова"><span>Восстановительная полировка кузова</span></span>
+                <span class="svc-right tabular">14 000 ₽ · 5 ч</span>
+              </label>
+            </div>
+          </div>
+
+          <form class="booking-box" id="bookingForm" novalidate>
+            <div class="summary-top">
+              <div>
+                <div style="font-size: 13.5px; color: var(--muted);">Итого к оплате (работы)</div>
+                <div class="total-sum tabular" id="totalSum">3 200 ₽</div>
+              </div>
+              <div class="total-time tabular" id="totalTime">~1,5 ч</div>
+            </div>
+            <p class="picked-list" id="pickedList">Выбрано: Плановое ТО (масло и 3 фильтра).</p>
+
+            <div class="field">
+              <label for="carModel">Марка и модель авто</label>
+              <input id="carModel" type="text" placeholder="Например, Skoda Octavia A8" required>
+            </div>
+            <div class="field">
+              <label for="visitTime">Удобное время</label>
+              <select id="visitTime">
+                <option>Завтра · 10:00</option>
+                <option>Завтра · 14:30</option>
+                <option>Послезавтра · 11:00</option>
+                <option>Послезавтра · 18:00</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="phone">Телефон</label>
+              <input id="phone" type="tel" placeholder="+7 (900) 000-00-00" required>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" type="submit">Забронировать окно в боксе</button>
+            <div class="status" id="bookingStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-bar">
+    <div class="container demo-bar-inner">
+      <span>Демо-проект «МоторЦех» из портфолио веб-разработчика (онлайн-запись работает в тестовом режиме).</span>
+      <a href="../../index.html">← Вернуться в портфолио</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const fmt = (n) => `${Math.round(n).toLocaleString('ru-RU')} ₽`;
+      const catalog = {
+        to: [
+          ['Замена масла ДВС и фильтра', 'Включая снятие защиты картера', '45 мин', '1 500 ₽'],
+          ['Комплексное ТО (масло + 3 фильтра)', 'С проверкой жидкостей и АКБ', '1,5 ч', '3 200 ₽'],
+          ['Компьютерная диагностика блоков', 'Чтение ошибок с отчётом в чат', '40 мин', '1 800 ₽'],
+          ['Диагностика подвески на подъёмнике', 'С видеоотчётом по каждому узлу', '30 мин', '1 200 ₽']
+        ],
+        chassis: [
+          ['Замена тормозных колодок (1 ось)', 'Чистка направляющих и смазка', '1 ч', '2 600 ₽'],
+          ['Замена тормозных дисков и колодок', 'Проверка биения ступицы', '2 ч', '4 800 ₽'],
+          ['Замена стоек стабилизатора (пара)', 'Протяжка под нагрузкой', '1 ч', '2 400 ₽'],
+          ['Сход-развал 3D (обе оси)', 'Распечатка до и после регулировки', '1 ч', '2 900 ₽']
+        ],
+        detail: [
+          ['Двухфазная мойка и уход за резиной', 'Деликатная химия для ЛКП', '1 ч', '1 900 ₽'],
+          ['Химчистка салона с озонацией', 'Потолок, сиденья, ковролин, пластик', '3,5 ч', '8 500 ₽'],
+          ['Восстановительная полировка кузова', 'Убираем до 85% рисок и голограмм', '5 ч', '14 000 ₽'],
+          ['Защитная плёнка на зоны риска', 'Бампер, капот, фары, стойки', '1 день', 'от 42 000 ₽']
+        ],
+        tires: [
+          ['Сезонный шиномонтаж R15–R16', 'Снятие, перебортовка, балансировка', '40 мин', '2 400 ₽'],
+          ['Сезонный шиномонтаж R17–R18', 'Снятие, перебортовка, балансировка', '50 мин', '3 100 ₽'],
+          ['Сезонный шиномонтаж R19–R21', 'Низкий профиль, контроль давления', '1 ч', '3 900 ₽'],
+          ['Сезонное хранение комплекта (6 мес.)', 'Тёплый стеллажный склад', '—', '3 500 ₽']
+        ]
+      };
+
+      const priceTable = document.getElementById('priceTable');
+      const renderPrices = (cat) => {
+        priceTable.innerHTML = catalog[cat].map(([title, desc, time, cost]) => (
+          `<div class="price-line"><div><strong>${title}</strong><span class="desc">${desc}</span></div><span class="time tabular">${time}</span><span class="cost tabular">${cost}</span></div>`
+        )).join('');
+      };
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-selected', 'true');
+          renderPrices(btn.dataset.cat);
+        });
+      });
+      renderPrices('to');
+
+      // Calculator
+      const totalSum = document.getElementById('totalSum');
+      const totalTime = document.getElementById('totalTime');
+      const pickedList = document.getElementById('pickedList');
+
+      const updateVisit = () => {
+        const cls = document.querySelector('input[name="carClass"]:checked');
+        const mult = Number(cls.value);
+        let sum = 0;
+        let hours = 0;
+        const labels = [];
+
+        document.querySelectorAll('#serviceList input:checked').forEach((el) => {
+          sum += Number(el.dataset.price);
+          hours += Number(el.dataset.hours);
+          labels.push(el.dataset.label);
+        });
+
+        const finalSum = Math.round((sum * mult) / 100) * 100;
+        totalSum.textContent = fmt(finalSum);
+        totalTime.textContent = hours ? `~${hours.toFixed(1).replace('.', ',')} ч` : '0 ч';
+        pickedList.textContent = labels.length
+          ? `${cls.dataset.name} · выбрано: ${labels.join(', ')}.`
+          : 'Отметьте хотя бы одну услугу слева для расчёта.';
+      };
+
+      document.querySelectorAll('input[name="carClass"], #serviceList input').forEach((el) => {
+        el.addEventListener('change', updateVisit);
+      });
+      updateVisit();
+
+      // Form
+      const form = document.getElementById('bookingForm');
+      const status = document.getElementById('bookingStatus');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const model = document.getElementById('carModel').value.trim();
+        const phone = document.getElementById('phone').value.replace(/\D/g, '');
+        const when = document.getElementById('visitTime').value;
+        const checkedCount = document.querySelectorAll('#serviceList input:checked').length;
+
+        if (!checkedCount) {
+          status.className = 'status is-err';
+          status.textContent = 'Выберите хотя бы одну услугу, чтобы мы забронировали нужное время.';
+          return;
+        }
+        if (!model || phone.length < 10) {
+          status.className = 'status is-err';
+          status.textContent = 'Укажите марку авто и корректный телефон (не менее 10 цифр).';
+          return;
+        }
+        status.className = 'status is-ok';
+        status.textContent = `Бронь создана (демо): ${model}, ${when}. Мастер-приёмщик подтвердит запись по телефону.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
