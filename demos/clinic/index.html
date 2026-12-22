@@ -3,168 +3,401 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F6F8F7">
   <title>ДентаЛайн — семейная стоматология и онлайн-запись (демо)</title>
-  <meta name="description" content="Демо-сайт семейной стоматологии: фильтр прайса по направлениям, выбор врача и свободного времени, аккордеон вопросов.">
+  <meta name="description" content="Демо-сайт семейной стоматологии: фильтр прайса по направлениям, выбор врача и свободного времени, ближайший приём и ответы на вопросы.">
+  <link rel="icon" type="image/png" href="../../assets/favicon.png">
   <style>
+    @font-face {
+      font-family: "Google Sans";
+      src: url("../../assets/fonts/GoogleSans.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Onest";
+      src: url("./assets/onest-cyrillic.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Onest";
+      src: url("./assets/onest-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
     :root {
-      --bg: #fafcfc;
-      --surface: #ffffff;
-      --soft: #edf5f4;
-      --ink: #12313a;
-      --muted: #4b656d;
-      --accent: #0f766e;
-      --accent-dark: #115e59;
-      --line: #d4e3e1;
-      --radius: 12px;
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --sage-soft: #E6F0ED;
+      --sand-soft: #F3ECE3;
+      --sand-ink: #7A5C3E;
+      --ink: #152C2D;
+      --muted: #4C6465;
+      --accent: #1B6B63;
+      --accent-hover: #14544D;
+      --line: #D6E3E0;
+      --shadow-soft: 0 2px 8px rgba(21, 44, 45, 0.04), 0 18px 40px -20px rgba(21, 44, 45, 0.14);
+      --shadow-pill: 0 4px 14px rgba(21, 44, 45, 0.06), 0 16px 36px -18px rgba(21, 44, 45, 0.16);
+      --font-display: "Google Sans", system-ui, -apple-system, sans-serif;
+      --font-ui: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1200px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: var(--font-ui);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.55;
+      caret-color: var(--accent);
+      overflow-x: clip;
     }
-    ::selection { background: var(--accent); color: #fff; }
+    ::selection { background: var(--accent); color: #FFFFFF; }
     img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; }
+    a { color: inherit; text-underline-offset: 4px; }
     button, input, select { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 999px; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .container { width: min(100% - 32px, 1140px); margin-inline: auto; }
+    .container { width: min(100% - 36px, var(--container)); margin-inline: auto; }
 
-    /* Header */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(250, 252, 252, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+    /* Top portfolio strip */
+    .top-demo-bar {
+      background: #EAF0EE;
+      font-size: 12.5px;
+      color: var(--muted);
     }
-    .topbar-inner {
+    .top-demo-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 34px;
+      padding-block: 4px;
+      flex-wrap: wrap;
+    }
+    .top-demo-bar a {
+      color: var(--ink);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    @media (hover: hover) {
+      .top-demo-bar a:hover { color: var(--accent); }
+    }
+
+    /* Floating pill header */
+    .header-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      padding-top: 12px;
+      pointer-events: none;
+    }
+    .topbar-pill {
+      pointer-events: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      min-height: 66px;
+      min-height: 62px;
+      padding: 8px 10px 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      box-shadow: var(--shadow-pill);
     }
     .logo {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-weight: 700;
       font-size: 18px;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
     .logo-mark {
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
+      background: var(--sage-soft);
+      color: var(--accent);
       display: grid;
       place-items: center;
+      flex: none;
     }
     .nav {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 24px;
       font-size: 14.5px;
+      font-weight: 500;
     }
-    .nav a { text-decoration: none; color: var(--muted); }
-    .nav a:hover { color: var(--ink); }
+    .nav a:not(.btn) {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 150ms var(--ease);
+    }
+    @media (hover: hover) {
+      .nav a:not(.btn):hover { color: var(--ink); }
+    }
+    .menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
 
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(246, 248, 247, 0.98);
+      backdrop-filter: blur(14px);
+      padding: 20px 18px 28px;
+      flex-direction: column;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+    .mobile-menu.is-open { display: flex; }
+    .mobile-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-menu nav { display: flex; flex-direction: column; margin-top: 8px; }
+    .mobile-menu nav a {
+      padding: 16px 4px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .mobile-menu-foot { margin-top: auto; display: grid; gap: 10px; padding-top: 20px; }
+
+    /* Buttons (tactile pills) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 13px 22px;
       border-radius: 999px;
       border: 1px solid transparent;
-      font-size: 15px;
+      font-family: var(--font-display);
+      font-size: 14.5px;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: background 160ms var(--ease), border-color 160ms var(--ease);
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 160ms var(--ease), border-color 160ms var(--ease), transform 160ms var(--ease);
     }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-dark); }
-    .btn-soft { background: var(--soft); color: var(--ink); border-color: var(--line); }
-    .btn-soft:hover { border-color: var(--accent); }
-    .btn-sm { padding: 8px 16px; font-size: 14px; }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-soft { background: var(--sage-soft); color: var(--ink); border-color: rgba(27, 107, 99, 0.16); }
+    .btn-sm { padding: 10px 18px; font-size: 14px; }
+    @media (hover: hover) {
+      .btn-primary:hover { background: var(--accent-hover); color: #FFFFFF; }
+      .btn-soft:hover { background: #D9E8E4; border-color: var(--accent); }
+    }
 
-    /* Hero */
+    /* Bento Hero */
     .hero {
-      padding: 44px 0 56px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
+      padding: 20px 0 36px;
     }
-    .hero-grid {
+    .bento-hero {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
-      gap: 44px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 20px;
+      min-height: clamp(560px, calc(100vh - 154px), 700px);
+    }
+    .hero-card {
+      background: var(--surface);
+      border-radius: 28px;
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      box-shadow: var(--shadow-soft);
+      padding: clamp(28px, 4vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
     }
     .hero h1 {
       margin: 0;
-      font-size: clamp(2rem, 3.8vw, 3.1rem);
-      line-height: 1.08;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.35vw, 2.95rem);
+      font-weight: 700;
+      line-height: 1.09;
       letter-spacing: -0.03em;
       text-wrap: balance;
     }
-    .hero p {
+    .hero-lead {
       margin: 18px 0 0;
-      font-size: 17px;
+      font-size: 16.5px;
+      line-height: 1.58;
       color: var(--muted);
       max-width: 48ch;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-    .hero-notes {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 22px;
-      margin: 26px 0 0;
-      padding: 0;
+      gap: 10px;
+      margin-top: 26px;
+    }
+    .hero-notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 22px 0 0;
+      border-top: 1px solid var(--line);
       list-style: none;
-      font-size: 14px;
+    }
+    .hero-notes li {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
       color: var(--muted);
+      line-height: 1.35;
     }
-    .hero-notes li { display: inline-flex; align-items: center; gap: 7px; }
-    .hero-notes svg { color: var(--accent); }
-    .hero-photo {
-      border-radius: 18px;
+    .note-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+    }
+    .hero-notes strong { color: var(--ink); font-weight: 600; }
+
+    .hero-media-card {
+      position: relative;
+      border-radius: 28px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      aspect-ratio: 16 / 10;
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      box-shadow: var(--shadow-soft);
+      background: var(--sand-soft);
+      min-height: 440px;
     }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-media-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+    }
+    /* Overlaid "Nearest available slot" frosted card (concentric padding 12px -> inner radius 16px) */
+    .next-slot-card {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 12px 32px -12px rgba(21, 44, 45, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .next-slot-info strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .next-slot-info span {
+      display: block;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .next-slot-tag {
+      display: inline-block;
+      margin-bottom: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      color: var(--sand-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
 
     /* Sections */
-    .section { padding: 64px 0; }
-    .section-soft {
-      background: var(--soft);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
+    .section { padding: 68px 0; }
+    .section-sage {
+      background: var(--sage-soft);
+      border-radius: 36px;
+      margin-inline: 16px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
     }
     .sec-title {
       margin: 0;
-      font-size: clamp(1.6rem, 2.7vw, 2.2rem);
-      line-height: 1.15;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.12;
       letter-spacing: -0.028em;
+      text-wrap: balance;
     }
     .sec-sub {
-      margin: 8px 0 28px;
+      margin: 8px 0 0;
       color: var(--muted);
-      max-width: 60ch;
+      max-width: 58ch;
+      font-size: 15.5px;
+    }
+    .count-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      color: var(--sand-ink);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    /* Filter chips + price list */
+    /* Filter chips + soft rounded price list */
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -172,7 +405,7 @@
       margin-bottom: 20px;
     }
     .filter-btn {
-      padding: 8px 16px;
+      padding: 9px 17px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface);
@@ -180,30 +413,60 @@
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
     }
     .filter-btn.is-active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
+    }
+    @media (hover: hover) {
+      .filter-btn:not(.is-active):hover { border-color: var(--accent); color: var(--ink); }
     }
     .price-list {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
       overflow: hidden;
     }
     .price-item {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 15px 20px;
+      gap: 18px;
+      padding: 17px 24px;
       border-bottom: 1px solid var(--line);
       font-size: 15px;
     }
     .price-item:last-child { border-bottom: 0; }
-    .price-item small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
-    .price-item strong { color: var(--accent-dark); white-space: nowrap; }
+    .price-name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+    .price-cat-tag {
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      color: var(--sand-ink);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .price-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 3px;
+    }
+    .price-item strong {
+      font-family: var(--font-display);
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
 
     /* Doctors + slots */
     .doctors-grid {
@@ -213,36 +476,48 @@
     }
     .doc-card {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 22px;
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
+      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
     }
     .doc-card.is-selected {
       border-color: var(--accent);
-      box-shadow: 0 10px 26px -14px rgba(15, 118, 110, 0.35);
+      box-shadow: 0 4px 12px rgba(27, 107, 99, 0.12), 0 18px 34px -16px rgba(27, 107, 99, 0.28);
+    }
+    @media (hover: hover) {
+      .doc-card:hover { transform: translateY(-2px); }
     }
     .doc-head {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
     .doc-avatar {
-      width: 44px;
-      height: 44px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
-      background: var(--soft);
-      color: var(--accent-dark);
+      background: linear-gradient(145deg, var(--sand-soft), var(--sage-soft));
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 17px;
       font-weight: 700;
       display: grid;
       place-items: center;
       flex: none;
     }
-    .doc-card h3 { margin: 0; font-size: 17px; line-height: 1.25; }
-    .doc-role { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
-    .doc-exp { margin: 0; font-size: 14px; color: var(--muted); }
+    .doc-card h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .doc-role { margin: 3px 0 0; font-size: 13.5px; color: var(--sand-ink); font-weight: 500; }
+    .doc-exp { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
     .slots {
       display: flex;
       flex-wrap: wrap;
@@ -251,69 +526,78 @@
       padding-top: 8px;
     }
     .slot-btn {
-      padding: 7px 11px;
-      border-radius: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--bg);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
     }
-    .slot-btn:hover { border-color: var(--accent); }
     .slot-btn.is-active {
       background: var(--accent);
       border-color: var(--accent);
-      color: #fff;
+      color: #FFFFFF;
+    }
+    @media (hover: hover) {
+      .slot-btn:not(.is-active):hover { border-color: var(--accent); background: var(--sage-soft); }
     }
 
     /* Appointment + FAQ */
     .split-bottom {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: 36px;
+      gap: 28px;
       align-items: start;
     }
     .form-box {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 26px;
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      border-radius: 26px;
+      box-shadow: var(--shadow-soft);
+      padding: 28px;
     }
     .picked-slot {
-      padding: 10px 13px;
-      border-radius: 8px;
-      background: var(--soft);
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--sage-soft);
       font-size: 14px;
-      margin-bottom: 16px;
+      font-weight: 500;
+      margin-bottom: 18px;
       color: var(--ink);
     }
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 15px; }
     .field label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; }
     .field input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 16px;
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 14px;
       background: var(--bg);
+      color: var(--ink);
     }
+    .field input:focus-visible { border-radius: 14px; }
     .status {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 8px;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
       font-size: 14px;
       display: none;
     }
-    .status.is-ok { display: block; background: #eaf6ee; color: #165b33; border: 1px solid #b8dfc6; }
-    .status.is-err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .status.is-ok { display: block; background: #E7F5EE; color: #165B33; border: 1px solid #B5DCC5; }
+    .status.is-err { display: block; background: #FEF1F1; color: #991B1B; border: 1px solid #F9C6C6; }
 
-    .faq { display: grid; gap: 10px; }
+    .faq { display: grid; gap: 12px; }
     details {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 14px 18px;
+      border: 1px solid rgba(21, 44, 45, 0.08);
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+      padding: 16px 22px;
     }
     summary {
+      font-family: var(--font-display);
       font-weight: 600;
       font-size: 15.5px;
       cursor: pointer;
@@ -324,16 +608,48 @@
       gap: 12px;
     }
     summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 20px; color: var(--accent); font-weight: 500; }
+    summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--sage-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 500;
+      flex: none;
+    }
     details[open] summary::after { content: "−"; }
-    details p { margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+    details p { margin: 12px 0 0; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
 
-    /* Portfolio footer bar */
+    /* Footer */
+    .contacts-strip {
+      background: var(--sand-soft);
+      border-radius: 32px 32px 0 0;
+      padding: 36px 0;
+      margin-top: 24px;
+    }
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .contact-label { font-size: 12.5px; color: var(--sand-ink); font-weight: 600; margin-bottom: 4px; }
+    .contact-val {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .contact-sub { margin-top: 3px; font-size: 13.5px; color: var(--muted); }
     .demo-bar {
       background: var(--ink);
-      color: #dce9eb;
-      padding: 14px 0;
-      font-size: 14px;
+      color: #DCE7E6;
+      padding: 16px 0;
+      font-size: 13.5px;
     }
     .demo-bar-inner {
       display: flex;
@@ -343,73 +659,164 @@
       gap: 12px;
     }
     .demo-bar a {
-      color: #fff;
+      color: #FFFFFF;
       font-weight: 600;
       text-decoration: none;
-      padding: 6px 12px;
+      padding: 7px 15px;
       border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
+      border-radius: 999px;
     }
-    .demo-bar a:hover { background: rgba(255, 255, 255, 0.12); }
+    @media (hover: hover) {
+      .demo-bar a:hover { background: rgba(255, 255, 255, 0.14); }
+    }
 
-    @media (max-width: 920px) {
-      .hero-grid, .doctors-grid, .split-bottom { grid-template-columns: 1fr; }
-      .nav a:not(.btn) { display: none; }
+    @media (max-width: 1024px) {
+      .bento-hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-media-card { aspect-ratio: 16 / 10; min-height: 320px; }
+      .doctors-grid, .split-bottom, .contacts-grid { grid-template-columns: 1fr; }
+      .section-sage { margin-inline: 0; border-radius: 28px; }
     }
-    @media (max-width: 560px) {
-      .form-box, .doc-card { padding: 18px; }
-      .price-item { flex-direction: column; gap: 4px; }
+    @media (max-width: 820px) {
+      .nav { display: none; }
+      .menu-btn { display: inline-flex; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 24px, var(--container)); }
+      .topbar-pill { padding: 6px 8px 6px 14px; min-height: 56px; }
+      .hero-card { padding: 24px 20px; border-radius: 24px; }
+      .hero-media-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 24px;
+        aspect-ratio: auto;
+        min-height: 0;
+        background: var(--surface);
+      }
+      .hero-media-card img { aspect-ratio: 16 / 10; height: auto; }
+      .hero-notes { grid-template-columns: 1fr; gap: 10px; }
+      .hero-notes li { flex-direction: row; align-items: center; }
+      .next-slot-card {
+        position: static;
+        border: 0;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px 18px;
+      }
+      .next-slot-card .btn { width: 100%; }
+      .section { padding: 48px 0; }
+      .price-item { flex-direction: column; align-items: flex-start; gap: 6px; padding: 16px 18px; }
+      .form-box, .doc-card { padding: 20px; }
+      .field input { font-size: 16px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      * { transition-duration: 0.01ms !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="logo" href="#top">
-        <span class="logo-mark" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
-        </span>
-        <span>ДентаЛайн</span>
-      </a>
-      <nav class="nav" aria-label="Навигация">
-        <a href="#prices">Цены</a>
-        <a href="#doctors">Врачи и запись</a>
-        <a href="#faq">Вопросы</a>
-        <a class="btn btn-primary btn-sm" href="#appointment">Записаться</a>
-      </nav>
+  <div class="top-demo-bar">
+    <div class="container top-demo-inner">
+      <a href="../../#examples">← Все примеры портфолио</a>
+      <span>Демо-сайт: «ДентаЛайн» (вымышленный бренд)</span>
     </div>
-  </header>
+  </div>
+
+  <div class="header-shell">
+    <div class="container">
+      <header class="topbar-pill">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
+          </span>
+          <span>ДентаЛайн</span>
+        </a>
+        <nav class="nav" aria-label="Навигация">
+          <a href="#prices">Цены</a>
+          <a href="#doctors">Врачи и запись</a>
+          <a href="#faq">Вопросы</a>
+          <a class="btn btn-primary btn-sm" href="#appointment">Записаться</a>
+        </nav>
+        <button class="menu-btn" id="menuOpenBtn" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+        </button>
+      </header>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true">
+    <div class="mobile-menu-head">
+      <span class="logo">ДентаЛайн</span>
+      <button class="menu-btn" id="menuCloseBtn" type="button" aria-label="Закрыть меню" style="display:inline-flex;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+      </button>
+    </div>
+    <nav>
+      <a href="#prices">Прайс-лист</a>
+      <a href="#doctors">Врачи и время</a>
+      <a href="#appointment">Запись на приём</a>
+      <a href="#faq">Частые вопросы</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="#appointment">Записаться на приём</a>
+    </div>
+  </div>
 
   <main id="top">
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <h1>Спокойная стоматология для взрослых и детей — с понятной ценой до лечения</h1>
-          <p>На первом визите врач делает осмотр, показывает снимки на экране и составляет подробный план с фиксированной стоимостью каждого этапа.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#doctors">Выбрать врача и время</a>
-            <a class="btn btn-soft" href="#prices">Посмотреть прайс</a>
+      <div class="container">
+        <div class="bento-hero">
+          <div class="hero-card">
+            <div>
+              <h1>Спокойная стоматология для взрослых и детей — с понятной ценой до лечения</h1>
+              <p class="hero-lead">На первом визите врач делает осмотр, показывает снимки на экране и составляет подробный план с фиксированной стоимостью каждого этапа.</p>
+              <div class="hero-actions">
+                <a class="btn btn-primary" href="#doctors">Выбрать врача и время</a>
+                <a class="btn btn-soft" href="#prices">Посмотреть прайс</a>
+              </div>
+            </div>
+
+            <ul class="hero-notes">
+              <li>
+                <span class="note-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span>
+                <span><strong>Безболезненно</strong><br>аппликационный гель и карпулы</span>
+              </li>
+              <li>
+                <span class="note-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"></rect><line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></span>
+                <span><strong>План на руки</strong><br>цена каждого этапа до старта</span>
+              </li>
+              <li>
+                <span class="note-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
+                <span><strong>Вычет 13%</strong><br>полный пакет документов ФНС</span>
+              </li>
+            </ul>
           </div>
-          <ul class="hero-notes">
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>Безболезненная анестезия</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>План лечения на руки</li>
-            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>Документы на вычет 13%</li>
-          </ul>
-        </div>
-        <div class="hero-photo">
-          <img src="../../assets/clinic-hero.jpg" alt="Светлый кабинет семейной стоматологии в скандинавском стиле" width="1280" height="720">
+
+          <div class="hero-media-card">
+            <img src="../../assets/clinic-hero.jpg" alt="Светлый кабинет семейной стоматологии в спокойных шалфейно-песочных тонах" width="1280" height="720" fetchpriority="high">
+            <div class="next-slot-card">
+              <div class="next-slot-info">
+                <span class="next-slot-tag">Ближайший свободный приём</span>
+                <strong>Анна Соколова · Терапевт</strong>
+                <span class="tabular">Завтра, 10:30 · первичный осмотр и план</span>
+              </div>
+              <button class="btn btn-primary btn-sm" id="quickBookBtn" type="button" data-quick-slot="Анна Соколова · Завтра 10:30">Выбрать это время</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section" id="prices">
       <div class="container">
-        <h2 class="sec-title">Прайс-лист «под ключ»</h2>
-        <p class="sec-sub">В указанную стоимость уже входят осмотр, анестезия и расходные материалы — без скрытых доплат в кресле.</p>
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Прайс-лист «под ключ»</h2>
+            <p class="sec-sub">В указанную стоимость уже входят осмотр, анестезия и расходные материалы — без скрытых доплат в кресле.</p>
+          </div>
+          <span class="count-pill tabular" id="priceCount">Показано: 10 услуг</span>
+        </div>
 
         <div class="filters" role="group" aria-label="Фильтр прайса по направлениям">
           <button class="filter-btn is-active" type="button" data-filter="all">Все направления</button>
@@ -424,10 +831,14 @@
       </div>
     </section>
 
-    <section class="section section-soft" id="doctors">
+    <section class="section section-sage" id="doctors">
       <div class="container">
-        <h2 class="sec-title">Выберите врача и удобное время</h2>
-        <p class="sec-sub">Нажмите на свободный слот — он автоматически подставится в форму записи ниже.</p>
+        <div class="sec-head">
+          <div>
+            <h2 class="sec-title">Выберите врача и удобное время</h2>
+            <p class="sec-sub">Нажмите на свободный слот — он автоматически подставится в форму записи ниже.</p>
+          </div>
+        </div>
 
         <div class="doctors-grid">
           <article class="doc-card" data-doc="Анна Соколова">
@@ -484,7 +895,7 @@
     <section class="section" id="appointment">
       <div class="container split-bottom">
         <form class="form-box" id="apptForm" novalidate>
-          <h2 class="sec-title" style="font-size: 24px; margin-bottom: 12px;">Запись на приём</h2>
+          <h2 class="sec-title" style="font-size: 24px; margin-bottom: 14px;">Запись на приём</h2>
           <div class="picked-slot" id="pickedSlot">Слот не выбран — можно выбрать врача выше или оставить заявку на подбор времени.</div>
           <div class="field">
             <label for="patientName">Имя и фамилия</label>
@@ -523,6 +934,26 @@
     </section>
   </main>
 
+  <section class="contacts-strip" aria-label="Контакты клиники">
+    <div class="container contacts-grid">
+      <div>
+        <div class="contact-label">Клиника (демо)</div>
+        <div class="contact-val">Светлый бульвар, 19</div>
+        <div class="contact-sub">Удобная парковка у входа и детская зона</div>
+      </div>
+      <div>
+        <div class="contact-label">Часы работы</div>
+        <div class="contact-val tabular">Пн–Вс · 08:30–21:00</div>
+        <div class="contact-sub">Осмотр и приём по предварительной записи</div>
+      </div>
+      <div>
+        <div class="contact-label">Регистратура (демо)</div>
+        <a class="contact-val tabular" href="tel:+78005550167">+7 (800) 555-01-67</a>
+        <div class="contact-sub">Подтверждаем визит без навязчивых звонков</div>
+      </div>
+    </div>
+  </section>
+
   <footer class="demo-bar">
     <div class="container demo-bar-inner">
       <span>Демо-проект «ДентаЛайн» из портфолио веб-разработчика (запись работает в тестовом режиме).</span>
@@ -532,6 +963,13 @@
 
   <script>
     (() => {
+      const catNames = {
+        therapy: 'Терапия',
+        hygiene: 'Профгигиена',
+        implant: 'Имплантация',
+        ortho: 'Ортодонтия',
+        kids: 'Детский приём'
+      };
       const prices = [
         { cat: 'therapy', name: 'Консультация и план лечения', note: 'Осмотр, фотопротокол и подробный расчёт', cost: '1 200 ₽' },
         { cat: 'therapy', name: 'Лечение кариеса под ключ', note: 'Анестезия, коффердам, световая пломба', cost: '6 900 ₽' },
@@ -545,11 +983,43 @@
         { cat: 'kids', name: 'Герметизация фиссур (1 зуб)', note: 'Защита постоянных зубов от кариеса', cost: '2 800 ₽' }
       ];
 
+      // Mobile drawer
+      const menuOpenBtn = document.getElementById('menuOpenBtn');
+      const menuCloseBtn = document.getElementById('menuCloseBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const toggleMenu = (open) => {
+        mobileMenu.classList.toggle('is-open', open);
+        mobileMenu.setAttribute('aria-hidden', String(!open));
+        menuOpenBtn.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      menuOpenBtn.addEventListener('click', () => toggleMenu(true));
+      menuCloseBtn.addEventListener('click', () => toggleMenu(false));
+      mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+
+      // Prices filter with live counter
       const priceList = document.getElementById('priceList');
+      const priceCount = document.getElementById('priceCount');
+      const pluralServices = (n) => {
+        if (n % 10 === 1 && n % 100 !== 11) return 'услуга';
+        if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return 'услуги';
+        return 'услуг';
+      };
+
       const renderPrices = (filter) => {
         const items = filter === 'all' ? prices : prices.filter((p) => p.cat === filter);
+        priceCount.textContent = `Показано: ${items.length} ${pluralServices(items.length)}`;
         priceList.innerHTML = items.map((item) => (
-          `<div class="price-item"><div><span>${item.name}</span><small>${item.note}</small></div><strong class="tabular">${item.cost}</strong></div>`
+          `<div class="price-item">
+            <div>
+              <div class="price-name-row">
+                <span>${item.name}</span>
+                <span class="price-cat-tag">${catNames[item.cat]}</span>
+              </div>
+              <small>${item.note}</small>
+            </div>
+            <strong class="tabular">${item.cost}</strong>
+          </div>`
         )).join('');
       };
 
@@ -562,21 +1032,29 @@
       });
       renderPrices('all');
 
-      // Doctor slot picker
+      // Doctor slot picker (shared helper for hero quick book)
       const pickedSlot = document.getElementById('pickedSlot');
       let currentSlot = '';
 
+      const selectSlot = (slotValue) => {
+        const targetBtn = Array.from(document.querySelectorAll('.slot-btn')).find((b) => b.dataset.slot === slotValue);
+        if (!targetBtn) return;
+        document.querySelectorAll('.slot-btn').forEach((b) => b.classList.remove('is-active'));
+        document.querySelectorAll('.doc-card').forEach((c) => c.classList.remove('is-selected'));
+        targetBtn.classList.add('is-active');
+        targetBtn.closest('.doc-card').classList.add('is-selected');
+        currentSlot = slotValue;
+        pickedSlot.textContent = `Выбран приём: ${currentSlot}`;
+        document.getElementById('appointment').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+
       document.querySelectorAll('.slot-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.slot-btn').forEach((b) => b.classList.remove('is-active'));
-          document.querySelectorAll('.doc-card').forEach((c) => c.classList.remove('is-selected'));
-          btn.classList.add('is-active');
-          btn.closest('.doc-card').classList.add('is-selected');
-          currentSlot = btn.dataset.slot;
-          pickedSlot.textContent = `Выбран приём: ${currentSlot}`;
-          document.getElementById('appointment').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        btn.addEventListener('click', () => selectSlot(btn.dataset.slot));
       });
+      const quickBookBtn = document.getElementById('quickBookBtn');
+      if (quickBookBtn) {
+        quickBookBtn.addEventListener('click', () => selectSlot(quickBookBtn.dataset.quickSlot));
+      }
 
       // Appointment form
       const form = document.getElementById('apptForm');
