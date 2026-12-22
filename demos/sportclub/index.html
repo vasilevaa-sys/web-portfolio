@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спортклуб «Атрибут» — 7 видов спорта и 3 филиала (демо)</title>
+<meta name="description" content="Демо-сайт многопрофильного спортклуба «Атрибут»: 7 направлений спорта, 3 филиала, 18 тренеров, встроенное расписание, помощник записи и версия для слабовидящих (ГОСТ Р 52872).">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<style>
+@font-face{font-family:U;src:url('./assets/display.ttf');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'Onest';src:url('./assets/onest-cyrillic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';src:url('./assets/onest-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';src:url('./assets/jetbrains-mono-cyrillic.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'JetBrains Mono';src:url('./assets/jetbrains-mono-latin.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+*{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;scroll-padding-top:84px;
+  --o:#ff6b35;--o-glow:rgba(255,107,53,.45);--w:#f4f1ea;--muted:#c3beb7;--line:#ffffff26;--card:linear-gradient(145deg,#191919,#080808);
+  --big:U,Arial,sans-serif;
+  --ui:'Onest',Arial,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --btn-font:'Onest',Arial,sans-serif;
+  --fs-scale:1;
+  font-size:16px;overflow-x:clip;max-width:100%
+}
+body{margin:0;color:var(--w);background:#000;font:400 1.0625rem/1.6 var(--ui);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip;max-width:100%}
+a{color:inherit;text-decoration:none;transition:.25s}
+a:hover,a:focus-visible{color:var(--o)}
+.brand:hover,.brand:focus-visible{color:var(--w)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+.skip-link{position:fixed;top:-120px;left:16px;z-index:90;padding:12px 18px;border-radius:12px;background:var(--o);color:#140701;font:700 14px/1 var(--ui);box-shadow:0 8px 28px rgba(0,0,0,.6);transition:top .15s}
+.skip-link:focus{top:14px}
+.wrap{width:min(90%,1320px);margin:auto;min-width:0}
+.card,.coach-card,.coach-info,.step-card,.form-card,.facility-card,.milestone,.sport-body,.sport-meta div,.doc-body,.footer-nav,.footer-meta,.row>div,.split>div,.join-grid>div,.helper-info,.helper-ready,.pdf-item{min-width:0;overflow-wrap:break-word}
+
+/* Панель ГОСТ Р 52872 */
+.a11y-bar{display:none;background:#111;border-bottom:2px solid var(--o);padding:12px 0;position:relative;z-index:60}
+html.a11y-open .a11y-bar{display:block}
+.a11y-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.a11y-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.a11y-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
+.a11y-btn{border:1px solid var(--line);background:#1b1b1b;color:var(--w);padding:6px 12px;min-height:38px;border-radius:10px;font-size:13px;font-weight:600;transition:.2s}
+.a11y-btn[aria-pressed="true"],.a11y-btn:hover{background:var(--o);color:#140701;border-color:var(--o)}
+
+/* Шапка */
+header{position:sticky;top:0;z-index:50;isolation:isolate;transform:translateZ(0);background:#050505e8;backdrop-filter:blur(20px);border-bottom:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+main{position:relative;z-index:1}
+header .wrap,.brand,.links,footer,.row,.header-actions{display:flex;align-items:center;gap:22px}
+header .wrap{height:80px;justify-content:space-between;gap:14px}
+.brand{gap:13px;font:900 22px var(--big);letter-spacing:-.05em;flex-shrink:0}
+.brand img{height:34px;width:auto;padding-right:15px;border-right:1px solid #cbb47b;display:block}
+nav{display:flex;align-items:center;gap:4px;font:600 15.4px/1 var(--ui);color:#e4dfd8;margin-left:auto;white-space:nowrap}
+nav a{padding:10px 12px;border-radius:999px;transition:.25s}
+.header-actions{gap:10px;flex-shrink:0}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;border:1px solid #ffffff38;background:#121212;color:var(--w);transition:.2s}
+.icon-btn:hover,.icon-btn[aria-pressed="true"]{border-color:var(--o);color:var(--o);background:#1e130e}
+.burger-btn{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 22px;min-height:54px;border-radius:16px;border:none;font:700 13px/1 var(--btn-font);letter-spacing:.05em;text-transform:uppercase;background:var(--o);color:#140701;transition:.25s;white-space:nowrap}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);background:#ff9266;color:#111}
+.btn b,.arrow{font:600 18px/1 var(--ui)}
+.outline{background:transparent;color:var(--w);border:1px solid #ffffff47}
+.outline:hover,.outline:focus-visible{background:#ffffff14;color:var(--w);border-color:var(--o);box-shadow:none}
+.btn--sm{min-height:42px;padding:0 15px;font-size:12px;letter-spacing:.04em;border-radius:12px;gap:7px}
+.btn--util{min-height:38px;padding:0 13px;font-size:12px;letter-spacing:.02em;text-transform:none;font-weight:600;border-color:#ffffff33;background:#101010;color:#e6e1da;box-shadow:none}
+.btn--util:hover,.btn--util:focus-visible{background:#1c110c;border-color:var(--o);color:#fff;transform:none}
+header .btn{min-height:44px;font-size:12px;border-radius:14px;padding:0 18px}
+
+/* Единый стиль: Onest + JetBrains Mono + тёплый оранжевый неон на шапке и главных CTA */
+header nav{background:rgba(255,107,53,.06);border:1px solid rgba(255,107,53,.3);border-radius:999px;padding:4px 6px;box-shadow:0 0 24px rgba(255,107,53,.16),inset 0 0 12px rgba(255,107,53,.06)}
+header nav a:hover,header nav a:focus-visible,header nav a.is-current{background:rgba(255,107,53,.18);color:#fff;text-shadow:0 0 12px rgba(255,107,53,.9);box-shadow:0 0 14px rgba(255,107,53,.35)}
+.btn:not(.outline):not(.btn--util),.tab-btn.is-active,.filter-btn.is-active{box-shadow:0 0 22px rgba(255,107,53,.38)}
+.btn:not(.outline):not(.btn--util):hover{box-shadow:0 0 32px rgba(255,107,53,.65)}
+.hero small{text-shadow:0 0 14px rgba(255,107,53,.55);font-size:13.75px}
+
+/* Мобильное меню */
+.mobile-drawer{display:none;position:fixed;inset:0;z-index:70;background:#070707f5;backdrop-filter:blur(16px);padding:24px 5%;overflow:auto}
+.mobile-drawer.is-open{display:flex;flex-direction:column;gap:12px}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.mobile-drawer nav{display:flex;flex-direction:column;align-items:stretch;margin:0;gap:4px;background:none;border:none;box-shadow:none;padding:0}
+.mobile-drawer nav a{padding:14px 4px;border:none;border-bottom:1px solid var(--line);border-radius:0;font:700 18px var(--ui);box-shadow:none;background:none}
+.drawer-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+
+/* Hero и секции */
+.hero,section{position:relative;overflow:clip}
+.hero{isolation:isolate;background:radial-gradient(ellipse 42% 65% at 77% 44%,#9f2d10,transparent 82%),radial-gradient(ellipse at left bottom,#301206,transparent 36%)}
+.hero .wrap{min-height:clamp(620px,51vw,810px);display:flex;align-items:center;position:relative;padding-block:60px 95px}
+.gear{position:absolute;width:47%;height:auto;right:0;top:50%;transform:translateY(-51%);mix-blend-mode:screen;animation:float 8s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translateY(-54%) rotate(2deg)}}
+.ghost{position:absolute;font:900 24vw/.8 var(--big);color:#fff1;bottom:-.18em;right:-.04em;z-index:-1;letter-spacing:-.07em;opacity:.65;pointer-events:none}
+small,.down,.num{font:600 12.5px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.15em;color:var(--o)}
+small{display:flex;align-items:center;gap:14px}
+small:before{content:'';width:30px;height:2px;background:var(--o);flex-shrink:0}
+.hero small:before{width:9px;height:9px;border-radius:50%;box-shadow:0 0 15px var(--o)}
+h1,h2,h3{font:900 clamp(38px,4.8vw,74px)/1 var(--big);margin:24px 0;letter-spacing:-.045em;text-transform:uppercase}
+h1{font-size:clamp(72px,8.8vw,132px);margin:26px 0 14px;line-height:.96}
+.sub{font:900 clamp(19px,2.1vw,32px)/1.16 var(--big);text-transform:uppercase;letter-spacing:-.03em}
+.hero-trust{margin:16px 0 0;font:500 14.5px/1.5 var(--ui);color:#ded9d2;max-width:48ch}
+em{color:var(--o);font-style:normal}
+.links{margin-top:40px;gap:14px;flex-wrap:wrap}
+.down{position:absolute;bottom:32px;left:0;display:flex;align-items:center;gap:12px;color:#c7c2bb}
+.down b{color:var(--o);font:600 20px/1 var(--ui)}
+section{padding:clamp(70px,7.5vw,120px) 0;border-top:1px solid var(--line)}
+.row{justify-content:space-between;align-items:flex-start}
+.row>div{width:52%}
+p{color:var(--muted);margin:18px 0;max-width:54ch}
+.row p{font-size:clamp(16.5px,1.35vw,20.5px);width:100%;margin-top:26px;line-height:1.65;color:#ded9d2}
+.inline-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px}
+.text{color:var(--o);text-decoration:underline;text-underline-offset:5px;font-weight:600}
+.text:hover{color:#fff}
+
+/* Иллюстрация команды */
+.team-wrap{margin-top:34px}
+.team{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--line)}
+.img-alt-box{display:none;padding:24px;border:1px dashed var(--line);border-radius:20px;color:var(--muted);font-size:15px}
+
+/* Вкладки О школе */
+.tabs-wrap{margin-top:44px}
+.tabs-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.tab-btn{padding:11px 18px;border-radius:14px;border:1px solid var(--line);background:#101010;color:#dad6cf;font:600 14px var(--ui);transition:.2s}
+.tab-btn:hover{border-color:var(--o);color:#fff}
+.tab-btn.is-active{background:var(--o);border-color:var(--o);color:#140701;font-weight:700}
+.tab-panel{display:none}
+.tab-panel.is-active{display:block}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--card)}
+.kpi-grid .card,.leader-card{border-left:3px solid var(--o);transition:.2s}
+.kpi-val{font:900 clamp(32px,3.2vw,48px)/1 var(--big);color:var(--o);letter-spacing:-.04em}
+.kpi-lbl{margin-top:10px;font-size:14.5px;color:#d6d1ca}
+.milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.milestone{padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:#0d0d0d;display:flex;gap:18px;align-items:flex-start;transition:.2s}
+.milestone-year{font:900 18px/1.2 var(--big);color:var(--o);min-width:98px;flex-shrink:0}
+.milestone p{margin:0;font-size:14.5px;max-width:none}
+.milestone strong{display:block;color:var(--w);margin-bottom:4px;font-weight:600}
+.leaders-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.leader-role{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--o)}
+.leader-card h3,.facility-card h3,.coach-info h3,.step-card h3{font-family:var(--ui);text-transform:none;letter-spacing:-.015em;margin:10px 0 6px}
+.leader-card h3{font-size:20px;font-weight:700;line-height:1.3}
+.leader-contacts{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:10px;font-size:14px;color:#ded9d2}
+.leader-contacts a{color:#ded9d2;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:4px}
+.leader-contacts a:hover{color:var(--o);text-decoration-color:var(--o)}
+/* Иерархическая оргсхема во вкладке «Структура» */
+.org-chart{display:grid;gap:22px}
+.org-top{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative;padding-bottom:18px;border-bottom:1px solid rgba(255,107,53,.28)}
+.org-node{position:relative;padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:var(--card);transition:.2s}
+.org-node.is-lead{border-left:3px solid var(--o);border-color:rgba(255,107,53,.55);box-shadow:0 0 22px rgba(255,107,53,.12)}
+.org-node strong{display:block;font:700 17px/1.3 var(--ui);color:var(--w);margin-top:8px}
+.org-node span{display:block;margin-top:6px;font-size:13.5px;color:var(--muted)}
+.org-depts{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.org-dept{position:relative;grid-column:span 3;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);transition:.2s}
+.org-dept:nth-child(-n+3){grid-column:span 4}
+.org-dept:hover{border-color:var(--o);box-shadow:0 0 18px rgba(255,107,53,.14);transform:translateY(-2px)}
+.org-dept b{display:block;font:600 11.5px/1 var(--mono);color:var(--o);letter-spacing:.12em}
+.org-dept strong{display:block;margin-top:8px;font:700 14.5px/1.3 var(--ui);color:var(--w)}
+.org-dept span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted)}
+.footnote{font-size:13px;color:#b5afa8;margin-top:14px;max-width:none}
+
+/* Виды спорта + PDF */
+#sports{background:radial-gradient(ellipse at 0% 50%,#281006,transparent 47%)}
+.split{display:grid;grid-template-columns:40% 1fr;gap:5%;align-items:start}
+.split h2{font-size:clamp(34px,4vw,62px)}
+.list{border-bottom:1px solid var(--line)}
+.sport-item,.doc-item{border-top:1px solid var(--line)}
+.sport-item summary,.doc-item summary{list-style:none;display:flex;align-items:center;gap:18px;padding:20px 8px;font-weight:700;font-family:var(--ui);line-height:1.25;letter-spacing:-.015em;cursor:pointer;transition:.2s}
+.sport-item summary{font-size:clamp(14.4px,1.3vw,19.8px)}
+.doc-item summary{font-size:clamp(13.6px,1.23vw,18.7px)}
+.sport-item summary::-webkit-details-marker,.doc-item summary::-webkit-details-marker{display:none}
+.sport-item summary:hover,.doc-item summary:hover{padding-left:14px;background:#ff69220a}
+.sport-title,.doc-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sport-badge{font:600 11px/1.2 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:#140701;background:#ff9266;padding:4px 9px;border-radius:999px}
+.sport-item .arrow,.doc-item .arrow{margin-left:auto;color:var(--o);transition:.2s;flex-shrink:0}
+.sport-item[open] .arrow,.doc-item[open] .arrow{transform:rotate(45deg)}
+.sport-body,.doc-body{padding:4px 8px 24px 48px}
+.sport-body p,.doc-body p{margin:0 0 14px;max-width:64ch;font-size:15.5px;color:#d6d1ca}
+.sport-meta{display:grid;gap:8px;margin:0 0 16px}
+.sport-meta div{display:grid;grid-template-columns:100px 1fr;gap:12px;font-size:14px}
+.sport-meta dt{color:var(--o);font-weight:600}
+.sport-meta dd{margin:0;color:var(--muted)}
+.pdf-list,.doc-pdfs{display:grid;gap:10px;margin-top:14px}
+.sport-links,.doc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pdf-item{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#0d0d0d}
+.pdf-item-head{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 220px}
+.pdf-tag{display:inline-flex;align-items:center;justify-content:center;padding:3px 7px;border-radius:6px;border:1px solid rgba(255,107,53,.45);background:rgba(255,107,53,.12);color:var(--o);font:700 11px/1.1 var(--mono);letter-spacing:.06em;flex-shrink:0}
+.pdf-item-title{font:600 14px/1.35 var(--ui);color:#ece7e0}
+.pdf-item-actions{display:flex;flex-wrap:wrap;gap:8px}
+.pdf-viewer-box{position:relative;z-index:1;contain:layout paint;margin-top:16px;border:1px solid #ff6b3555;border-radius:16px;background:#0d0d0d;overflow:hidden}
+.pdf-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--w)}
+.pdf-viewer-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pdf-viewer-box iframe{position:relative;z-index:1;display:block;width:100%;height:520px;border:0;background:#1a1a1a}
+.pdf-mobile-hint{padding:8px 14px;border-top:1px solid var(--line);font-size:12.5px;color:#b5afa8;margin:0}
+
+/* Тренеры */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.section-head h2{margin-bottom:8px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px}
+.filter-btn{padding:9px 15px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:#101010;color:#d6d1ca;font:600 13.5px var(--ui);transition:.2s}
+.filter-btn:hover{border-color:var(--o);color:#fff}
+.filter-btn.is-active{background:var(--o);border-color:var(--o);color:#140701;font-weight:700}
+.coaches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.coach-card{padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card);display:flex;align-items:center;gap:14px;transition:.2s}
+.kpi-grid .card:hover,.milestone:hover,.leader-card:hover,.org-node:hover,.coach-card:hover,.step-card:hover,.facility-card:hover{border-color:var(--o);box-shadow:0 0 18px rgba(255,107,53,.14);transform:translateY(-2px)}
+.coach-card.is-hidden{display:none}
+.coach-avatar{width:44px;height:44px;border-radius:13px;background:#26140c;border:1px solid #ff6b3555;color:var(--o);display:flex;align-items:center;justify-content:center;font:700 14px var(--mono);flex-shrink:0}
+.coach-info h3{font-size:15.5px;font-weight:700;line-height:1.25;margin:0 0 4px}
+.coach-meta{font-size:13px;color:var(--muted)}
+.coach-meta span:first-child{color:var(--o);font-weight:600}
+.coaches-more{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Объекты */
+#facilities{background:radial-gradient(ellipse at 100% 30%,#261006,transparent 50%)}
+.facilities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.facility-card{display:flex;flex-direction:column;border-left:3px solid var(--o);transition:.2s}
+.facility-card h3{font-size:21px;font-weight:700;margin:10px 0 6px}
+.facility-addr{font-size:14.5px;color:#e3dfd8;margin:0 0 12px}
+.facility-sports{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.facility-sports span{padding:4px 9px;border-radius:999px;border:1px solid rgba(255,107,53,.35);background:rgba(255,107,53,.09);color:#f3d2c3;font:600 12px/1.2 var(--ui)}
+.facility-list{margin:0 0 20px;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:6px}
+.facility-actions{margin-top:auto;display:flex;flex-wrap:nowrap;gap:6px}
+.facility-actions .btn--sm{flex:1 1 auto;min-width:0;padding:0 10px;font-size:12px;min-height:42px;white-space:nowrap;gap:4px}
+
+/* Поступление и помощник записи */
+.join-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:36px;align-items:start}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.step-card{padding:24px;border:1px solid var(--line);border-left:3px solid var(--o);border-radius:20px;background:var(--card);transition:.2s}
+.step-card b{font:900 32px/1 var(--big);color:var(--o);display:block;margin-bottom:14px}
+.step-card h3{font-size:17px;font-weight:700;margin:0 0 8px}
+.step-card p{margin:0;font-size:14.5px;max-width:none}
+.step-card a{color:var(--o);text-decoration:underline;text-underline-offset:4px}
+.join-links{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+.form-card{padding:28px;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.form-card h3{font-family:var(--ui);font-size:21px;font-weight:700;text-transform:none;letter-spacing:-.01em;margin:0 0 8px}
+.form-card>p{margin:0 0 18px;font-size:14.5px;max-width:none}
+.helper-info{margin:0 0 16px;padding:14px 16px;border:1px solid rgba(255,107,53,.42);border-radius:14px;background:#160d09;font-size:13.5px;line-height:1.5;color:#ece7e0}
+.helper-info[hidden],.helper-ready[hidden]{display:none}
+.helper-info strong{display:block;color:var(--w);margin-bottom:4px;font-size:14.5px}
+.helper-info-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:8px}
+.helper-info-links a{color:var(--o);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:600;color:#ded9d2;margin-bottom:6px}
+.field input,.field select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:var(--w);font:400 15px var(--ui)}
+.field input::placeholder{color:#9e9890;opacity:1}
+.field input:focus,.field select:focus{border-color:var(--o);box-shadow:0 0 0 3px rgba(255,107,53,.28)}
+.field [aria-invalid="true"],.check-field input[aria-invalid="true"]{border-color:#ff7e59;outline:2px solid #ff7e59}
+.field-err{display:block;margin-top:5px;font-size:12.5px;color:#ff9473;min-height:0}
+.field-err:empty{display:none}
+.check-field{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.45;color:var(--muted);margin:14px 0 4px;cursor:pointer}
+.check-field input{margin-top:3px;width:18px;height:18px;accent-color:var(--o);flex-shrink:0}
+.form-actions{margin-top:16px}
+.form-status{margin-top:12px;font-size:13.5px;font-weight:600;min-height:20px}
+.form-status.is-err{color:#ff9473}
+.form-status.is-ok{color:#7de39c}
+.helper-ready{margin-top:14px;padding:16px;border:1px solid rgba(125,227,156,.45);border-radius:16px;background:#0c1710}
+.helper-ready pre{margin:0 0 12px;white-space:pre-wrap;font:400 13.5px/1.5 var(--ui);color:#e8f3eb}
+.helper-ready-actions{display:flex;flex-wrap:wrap;gap:8px}
+.demo-note{margin:12px 0 0;font-size:12.5px;color:#b5afa8;max-width:none}
+
+/* Сведения и документы */
+#docs .split{grid-template-columns:44% 1fr}
+#docs .split h2{font-size:clamp(26px,2.85vw,42px);line-height:1.05;overflow-wrap:normal;word-break:normal}
+.docs-list{border-bottom:1px solid var(--line)}
+.doc-news{margin:0;padding-left:18px;display:grid;gap:10px;font-size:14.5px;color:#d6d1ca}
+.doc-news strong{color:var(--w)}
+.staff-table{display:grid;gap:10px;font-size:14px}
+.staff-table div{padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#0e0e0e;display:grid;gap:3px}
+.staff-table strong{color:var(--w)}
+.staff-table span{color:var(--muted)}
+
+/* Контакты и подвал */
+#contacts{padding-bottom:0;background:radial-gradient(ellipse at 90% 110%,#862906,transparent 64%)}
+.phone-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:28px 0 12px}
+.phone{font:900 min(5.35vw,78px)/1 var(--big);letter-spacing:-.055em;display:inline-block}
+.contacts-meta{max-width:68ch;color:#ded9d2}
+.copy-btn{padding:8px 14px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:#151515;color:var(--w);font:600 12.5px var(--ui);white-space:nowrap}
+.copy-btn:hover{border-color:var(--o);color:var(--o)}
+footer{justify-content:space-between;flex-wrap:wrap;font:500 14.5px/1.4 var(--ui);border-top:1px solid var(--line);margin-top:70px;padding:28px 0 36px;gap:18px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}
+.footer-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:#101010;font:600 13.5px/1 var(--ui);color:#e6e1da;transition:.2s}
+.footer-pill:hover{border-color:var(--o);color:var(--o);background:#1c0e08}
+.footer-pill svg{flex-shrink:0;color:var(--o)}
+.pd-policy summary{list-style:none;cursor:pointer}
+.pd-policy summary::-webkit-details-marker{display:none}
+.pd-policy p{font-size:13px;margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#0d0d0d;max-width:60ch}
+.footer-meta{width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:#cfc9c1}
+
+/* Cookie 152-ФЗ и тост */
+.cookie-banner{position:fixed;right:20px;bottom:20px;z-index:55;max-width:440px;padding:14px 18px;border-radius:18px;border:1px solid #ff6b3555;background:#111111f2;backdrop-filter:blur(16px);display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px #00000099}
+.cookie-banner.is-hidden{display:none}
+.cookie-banner p{margin:0;font-size:13px;line-height:1.45;color:#e3dfd8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;pointer-events:none;z-index:80;padding:11px 18px;border-radius:12px;background:var(--o);color:#140701;font:700 13.5px var(--ui);transition:.2s}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* Адаптив */
+@media(max-width:1300px){
+  header nav{display:none}
+  .burger-btn{display:inline-flex}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .org-depts{grid-template-columns:repeat(2,1fr)}
+  .org-dept,.org-dept:nth-child(-n+3){grid-column:auto}
+  .coaches-grid{grid-template-columns:repeat(2,1fr)}
+  .facilities-grid{grid-template-columns:1fr}
+  .join-grid{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .hero .wrap{min-height:495px}
+  .gear{width:43%}
+  .row{display:block}
+  .row>div,.row p{width:auto}
+  .row p{max-width:62ch;margin-top:18px}
+  .split,#docs .split{display:block}
+  #docs .split h2{font-size:clamp(24px,6.4vw,38px)}
+  .list,.docs-list{margin-top:28px}
+  .milestones,.leaders-grid,.org-top{grid-template-columns:1fr}
+  .org-top{padding-bottom:0;border-bottom:none}
+}
+@media(max-width:720px){
+  header .wrap{height:68px;gap:8px}
+  .brand{font-size:17px;gap:8px}
+  .brand img{height:23px;padding-right:9px}
+  header .btn{min-height:44px;padding:0 13px;font-size:12px}
+  .icon-btn{width:44px;height:44px;border-radius:12px}
+  .hero{background:radial-gradient(ellipse 65% 45% at 80% 78%,rgba(159,45,16,.42),transparent 78%),radial-gradient(ellipse at left bottom,#240d04,transparent 40%)}
+  .hero .wrap{padding:36px 0 64px;display:block}
+  .gear{display:block;width:min(86%,380px);margin:28px auto 0;position:static;transform:none;animation:none}
+  h1{font-size:15.5vw;margin:20px 0 12px}
+  .sub{font-size:4.4vw}
+  .hero-trust{font-size:13.5px;margin-top:12px}
+  .links{margin-top:24px;gap:10px}
+  .btn{min-height:48px;font-size:12px;border-radius:13px;padding:10px 16px;white-space:normal;text-align:center;line-height:1.25}
+  .btn--sm,.btn--util,.tab-btn,.filter-btn,.footer-pill,.a11y-btn,.copy-btn{min-height:44px}
+  .down{bottom:16px}
+  .down,small{font-size:11.5px}
+  .ghost{font-size:26vw}
+  section{padding:56px 0}
+  h2,.split h2{font-size:clamp(26px,7.4vw,42px)}
+  .team{border-radius:16px}
+  .sport-body,.doc-body{padding:4px 4px 20px 12px}
+  .sport-meta div{grid-template-columns:1fr;gap:2px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin:20px 0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .filter-btn{flex-shrink:0}
+  .coaches-grid,.steps,.org-depts{grid-template-columns:1fr}
+  .pdf-item{align-items:stretch}
+  .pdf-item-actions{width:100%}
+  .pdf-item-actions .btn--util{flex:1 1 auto}
+  .facility-actions{flex-wrap:wrap}
+  .facility-actions .btn--sm{min-height:44px}
+  .phone-row{gap:10px}
+  .phone{font-size:clamp(18px,4.8vw,29px);line-height:1.1;max-width:100%;overflow-wrap:anywhere}
+  footer{margin-top:46px;padding-bottom:56px}
+  .cookie-banner{left:14px;right:14px;bottom:14px;max-width:none;flex-direction:column;align-items:stretch}
+}
+@media(max-width:440px){
+  .wrap{width:min(92%,1320px)}
+  header .wrap{height:66px;gap:4px}
+  .brand{font-size:14.5px;gap:6px}
+  .brand img{height:21px;padding-right:7px}
+  .header-actions{gap:6px}
+  .icon-btn{width:44px;height:44px;border-radius:11px}
+  header .btn{min-height:44px;padding:0 11px;font-size:11.5px;gap:4px;border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Режимы ГОСТ Р 52872 */
+html.a11y-fs-lg{--fs-scale:1.16;font-size:18.5px}
+html.a11y-fs-xl{--fs-scale:1.32;font-size:21px}
+html.a11y-on body{font-size:calc(1.0625rem * var(--fs-scale))}
+html.a11y-on p,html.a11y-on li,html.a11y-on dd,html.a11y-on dt,html.a11y-on .kpi-lbl,html.a11y-on .milestone p,html.a11y-on .leader-card h3,html.a11y-on .leader-contacts,html.a11y-on .org-node strong,html.a11y-on .org-node span,html.a11y-on .org-dept strong,html.a11y-on .org-dept span,html.a11y-on .coach-info h3,html.a11y-on .coach-meta,html.a11y-on .facility-addr,html.a11y-on .facility-list,html.a11y-on .step-card h3,html.a11y-on .step-card p,html.a11y-on .field label,html.a11y-on .field input,html.a11y-on .field select,html.a11y-on .check-field,html.a11y-on .helper-info,html.a11y-on .helper-ready pre,html.a11y-on .pdf-item-title,html.a11y-on .footnote,html.a11y-on .contacts-meta,html.a11y-on .footer-meta,html.a11y-on .demo-note,html.a11y-on .hero-trust{font-size:calc(15px * var(--fs-scale))}
+html.a11y-on .btn,html.a11y-on .tab-btn,html.a11y-on .filter-btn,html.a11y-on .footer-pill,html.a11y-on .sport-item summary,html.a11y-on .doc-item summary{font-size:calc(14px * var(--fs-scale))}
+html.a11y-no-img img{display:none!important}
+html.a11y-no-img .img-alt-box{display:block}
+html.a11y-on *{animation:none!important;transition:none!important;backdrop-filter:none!important;mix-blend-mode:normal!important;box-shadow:none!important;text-shadow:none!important}
+html.a11y-on .kpi-grid .card:hover,html.a11y-on .milestone:hover,html.a11y-on .leader-card:hover,html.a11y-on .org-node:hover,html.a11y-on .org-dept:hover,html.a11y-on .coach-card:hover,html.a11y-on .step-card:hover,html.a11y-on .facility-card:hover{transform:none!important}
+html.a11y-on .ghost{display:none!important}
+html.a11y-theme-wb .gear,html.a11y-theme-blue .gear{display:none!important}
+html.a11y-theme-wb .brand img,html.a11y-theme-blue .brand img{filter:brightness(0)}
+html.a11y-on body,html.a11y-on section,html.a11y-on .hero,html.a11y-on #sports,html.a11y-on #facilities,html.a11y-on #contacts{background:var(--a11y-bg)!important;color:var(--a11y-fg)!important}
+html.a11y-on header,html.a11y-on .a11y-bar,html.a11y-on .card,html.a11y-on .milestone,html.a11y-on .coach-card,html.a11y-on .step-card,html.a11y-on .form-card,html.a11y-on .cookie-banner,html.a11y-on .pd-policy p,html.a11y-on .mobile-drawer,html.a11y-on .staff-table div,html.a11y-on .org-node,html.a11y-on .org-dept,html.a11y-on .pdf-item,html.a11y-on .pdf-viewer-box,html.a11y-on .helper-info,html.a11y-on .helper-ready,html.a11y-on header nav{background:var(--a11y-card)!important;color:var(--a11y-fg)!important;border-color:var(--a11y-fg)!important}
+html.a11y-on h1,html.a11y-on h2,html.a11y-on h3,html.a11y-on .sub,html.a11y-on .brand,html.a11y-on p,html.a11y-on li,html.a11y-on dd,html.a11y-on .kpi-lbl,html.a11y-on .milestone strong,html.a11y-on .org-node strong,html.a11y-on .org-dept strong,html.a11y-on .doc-news strong,html.a11y-on .staff-table strong,html.a11y-on .pdf-viewer-bar,html.a11y-on .pdf-viewer-bar span,html.a11y-on .pdf-item-title,html.a11y-on .field label,html.a11y-on .facility-addr,html.a11y-on .facility-list,html.a11y-on .coach-meta,html.a11y-on .footnote,html.a11y-on .footer-meta,html.a11y-on .demo-note,html.a11y-on .down,html.a11y-on nav,html.a11y-on nav a,html.a11y-on .a11y-label,html.a11y-on .pd-policy summary,html.a11y-on .leader-contacts,html.a11y-on .leader-contacts a,html.a11y-on .staff-table span,html.a11y-on .doc-news,html.a11y-on .org-node span,html.a11y-on .org-dept span,html.a11y-on .sport-body p,html.a11y-on .doc-body p,html.a11y-on .check-field,html.a11y-on .check-field span,html.a11y-on .helper-info,html.a11y-on .helper-info *,html.a11y-on .helper-ready pre,html.a11y-on .contacts-meta,html.a11y-on .hero-trust{color:var(--a11y-fg)!important}
+html.a11y-on small,html.a11y-on em,html.a11y-on .num,html.a11y-on .arrow,html.a11y-on .kpi-val,html.a11y-on .milestone-year,html.a11y-on .leader-role,html.a11y-on .sport-meta dt,html.a11y-on .step-card b,html.a11y-on .text,html.a11y-on .step-card a,html.a11y-on .org-dept b,html.a11y-on .down b,html.a11y-on .coach-meta span:first-child,html.a11y-on .footer-pill svg,html.a11y-on .helper-info-links a{color:var(--a11y-accent)!important}
+html.a11y-on .org-top{border-bottom-color:var(--a11y-fg)!important}
+html.a11y-on small:before{background:var(--a11y-accent)!important}
+html.a11y-on .btn,html.a11y-on .tab-btn.is-active,html.a11y-on .filter-btn.is-active,html.a11y-on .a11y-btn[aria-pressed="true"],html.a11y-on header nav a.is-current{background:var(--a11y-fg)!important;color:var(--a11y-bg)!important;border:2px solid var(--a11y-fg)!important}
+html.a11y-on .outline,html.a11y-on .btn--util,html.a11y-on .tab-btn,html.a11y-on .filter-btn,html.a11y-on .a11y-btn,html.a11y-on .icon-btn,html.a11y-on .copy-btn,html.a11y-on .coach-avatar,html.a11y-on .footer-pill,html.a11y-on input,html.a11y-on select,html.a11y-on .sport-badge,html.a11y-on .pdf-tag,html.a11y-on .facility-sports span{background:var(--a11y-bg)!important;color:var(--a11y-fg)!important;border:2px solid var(--a11y-fg)!important}
+html.a11y-theme-wb{--a11y-bg:#fff;--a11y-fg:#000;--a11y-card:#f4f4f4;--a11y-accent:#000}
+html.a11y-theme-bw{--a11y-bg:#000;--a11y-fg:#fff;--a11y-card:#111;--a11y-accent:#ff0}
+html.a11y-theme-blue{--a11y-bg:#9dd1ff;--a11y-fg:#063462;--a11y-card:#b7deff;--a11y-accent:#063462}
+
+/* Плашка возврата в портфолио */
+.demo-bar{background:#0f0f0f;border-bottom:1px solid #ffffff1f;font:500 13px/1.3 var(--ui);color:#d6d1ca;position:relative;z-index:55}
+.demo-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding-block:6px;flex-wrap:wrap}
+.demo-bar a{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600}
+.demo-bar a:hover{color:var(--o)}
+.demo-bar-tag{color:#b5afa8;font-size:12.5px}
+
+/* Встроенное расписание направлений */
+.schedule-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#0d0d0d;overflow:hidden}
+.schedule-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:600 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--o)}
+.schedule-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:10px;padding:10px 14px;border-top:1px solid #ffffff12;font-size:13.5px;align-items:center}
+.schedule-row:first-of-type{border-top:none}
+.schedule-group{font-weight:600;color:#ece7e0}
+.schedule-days{color:#d6d1ca}
+.schedule-time{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+  .schedule-row{grid-template-columns:1fr;gap:2px}
+  .schedule-time{text-align:left}
+}
+html.a11y-on .demo-bar,html.a11y-on .schedule-box{background:var(--a11y-card)!important;color:var(--a11y-fg)!important;border-color:var(--a11y-fg)!important}
+html.a11y-on .demo-bar a,html.a11y-on .demo-bar-tag,html.a11y-on .schedule-group,html.a11y-on .schedule-days,html.a11y-on .schedule-time{color:var(--a11y-fg)!important}
+html.a11y-on .schedule-head{color:var(--a11y-accent)!important;border-color:var(--a11y-fg)!important}
+html.a11y-on .schedule-row{border-color:var(--a11y-fg)!important}
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<div class="demo-bar">
+  <div class="wrap demo-bar-inner">
+    <a href="../../#examples">← Все примеры портфолио</a>
+    <span class="demo-bar-tag">Демо-сайт: Спортклуб «Атрибут» (вымышленный бренд)</span>
+  </div>
+</div>
+
+<div id="a11y-bar" class="a11y-bar" role="region" aria-label="Версия для слабовидящих ГОСТ Р 52872">
+  <div class="wrap a11y-inner">
+    <div class="a11y-group">
+      <span class="a11y-label">Шрифт:</span>
+      <button type="button" class="a11y-btn" data-a11y-fs="md" aria-pressed="true">А</button>
+      <button type="button" class="a11y-btn" data-a11y-fs="lg" aria-pressed="false">А+</button>
+      <button type="button" class="a11y-btn" data-a11y-fs="xl" aria-pressed="false">А++</button>
+    </div>
+    <div class="a11y-group">
+      <span class="a11y-label">Схема:</span>
+      <button type="button" class="a11y-btn" data-a11y-theme="wb" aria-pressed="true">Ч/Б</button>
+      <button type="button" class="a11y-btn" data-a11y-theme="bw" aria-pressed="false">Б/Ч</button>
+      <button type="button" class="a11y-btn" data-a11y-theme="blue" aria-pressed="false">Синяя</button>
+    </div>
+    <div class="a11y-group">
+      <button type="button" class="a11y-btn" id="a11y-toggle-img" aria-pressed="false">Изображения: вкл</button>
+      <button type="button" class="a11y-btn" id="a11y-reset">Обычная версия</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="./assets/mark.svg" width="44" height="26" alt="">АТРИБУТ</a>
+    <nav aria-label="Основная навигация">
+      <a href="#club">О клубе</a>
+      <a href="#sports">Виды спорта</a>
+      <a href="#coaches">Тренеры</a>
+      <a href="#facilities">Филиалы</a>
+      <a href="#docs">Правила</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="a11y-open" aria-label="Включить версию для слабовидящих" aria-pressed="false" title="Версия для слабовидящих (ГОСТ Р 52872)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+          <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+      <a class="btn" href="#join">Записаться <b>↓</b></a>
+      <button type="button" class="icon-btn burger-btn" id="burger-btn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-drawer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Навигация по сайту" aria-hidden="true">
+  <div class="drawer-head">
+    <span class="brand">АТРИБУТ</span>
+    <button type="button" class="icon-btn" id="drawer-close" aria-label="Закрыть меню">✕</button>
+  </div>
+  <nav aria-label="Мобильное меню">
+    <a href="#club">О клубе</a>
+    <a href="#sports">Виды спорта</a>
+    <a href="#coaches">Тренеры</a>
+    <a href="#facilities">Филиалы</a>
+    <a href="#join">Запись на пробную</a>
+    <a href="#docs">Правила</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div class="drawer-actions">
+    <button type="button" class="btn outline" id="a11y-mobile-open">Версия для слабовидящих (ГОСТ)</button>
+    <a class="btn" href="#join">Записаться <b>↓</b></a>
+    <a class="btn outline" href="tel:+78005550148">Позвонить в клуб</a>
+  </div>
+</div>
+
+<main id="main">
+  <div class="hero">
+    <div class="ghost" aria-hidden="true">АТРИБУТ</div>
+    <div class="wrap">
+      <div>
+        <small>с 2012 года &nbsp; / &nbsp; 7 направлений &nbsp; / &nbsp; 3 филиала</small>
+        <h1>Атрибут</h1>
+        <div class="sub">Многопрофильный<br><em>спортивный клуб</em></div>
+        <p class="hero-trust">Первая пробная тренировка бесплатно · детские и взрослые группы · 3 спортивных зала</p>
+        <div class="links">
+          <a class="btn" href="#sports">Виды спорта <b>↓</b></a>
+          <a class="btn outline" href="#join">Пробное занятие <b>↘</b></a>
+        </div>
+      </div>
+      <img class="gear" src="./assets/gear.webp" width="1254" height="1254" decoding="async" fetchpriority="high" alt="Боксёрская перчатка, волейбольный мяч, диск штанги и пояс дзюдоиста">
+      <a href="#club" class="down"><b>↓</b> О клубе</a>
+    </div>
+  </div>
+
+  <section id="club">
+    <div class="wrap">
+      <small>01 / 06 &nbsp; О клубе</small>
+      <div class="row">
+        <div><h2>Семь видов <br>спорта. <br><em>Один клуб.</em></h2></div>
+        <div>
+          <p>С 2012 года мы строим пространство для тех, кто хочет тренироваться системно и с характером. Семь дисциплин — от ринга и татами до помоста и дорожки фехтования — единые стандарты безопасности, сильные наставники и путь от первой тренировки к уверенному результату.</p>
+          <div class="inline-links">
+            <a class="text" href="#coaches">Тренерский состав ↓</a>
+            <a class="text" href="#docs">Правила и условия клуба ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team-wrap">
+        <img class="team" src="./assets/athletes.webp" width="1344" height="598" loading="lazy" decoding="async" alt="Боксёр, дзюдоистка в кимоно и волейболистка с мячом — направления спортклуба «Атрибут»">
+        <div class="img-alt-box">Иллюстрация: Боксёр, дзюдоистка в кимоно и волейболистка с мячом — направления спортклуба «Атрибут».</div>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="tabs-bar" role="tablist" aria-label="Сведения о клубе">
+          <button type="button" class="tab-btn is-active" id="tab-btn-facts" role="tab" aria-selected="true" aria-controls="tab-facts" tabindex="0" data-tab="facts">Цифры и вехи</button>
+          <button type="button" class="tab-btn" id="tab-btn-leaders" role="tab" aria-selected="false" aria-controls="tab-leaders" tabindex="-1" data-tab="leaders">Руководство</button>
+          <button type="button" class="tab-btn" id="tab-btn-structure" role="tab" aria-selected="false" aria-controls="tab-structure" tabindex="-1" data-tab="structure">Структура</button>
+        </div>
+
+        <div class="tab-panel is-active" id="tab-facts" role="tabpanel" aria-labelledby="tab-btn-facts">
+          <div class="kpi-grid">
+            <div class="card"><div class="kpi-val">2012</div><div class="kpi-lbl">Год основания клуба</div></div>
+            <div class="card"><div class="kpi-val">7</div><div class="kpi-lbl">Направлений спорта</div></div>
+            <div class="card"><div class="kpi-val">3</div><div class="kpi-lbl">Филиала и зала</div></div>
+            <div class="card"><div class="kpi-val">18</div><div class="kpi-lbl">Тренеров в штате</div></div>
+          </div>
+          <div class="milestones">
+            <div class="milestone"><div class="milestone-year">2012</div><p><strong>Открытие первого зала единоборств</strong> Запущены первые группы по боксу и дзюдо для взрослых и подростков.</p></div>
+            <div class="milestone"><div class="milestone-year">2016</div><p><strong>Запуск игровых и силовых направлений</strong> Открыты секции волейбола, тяжёлой атлетики и пауэрлифтинга.</p></div>
+            <div class="milestone"><div class="milestone-year">2020</div><p><strong>Расширение до трёх филиалов</strong> Начали работу отдельный бокс-клуб и универсальный зал для футзала.</p></div>
+            <div class="milestone"><div class="milestone-year">2024</div><p><strong>Старт направления фехтования</strong> Добавлены рапира, шпага и полный комплект инвентаря для новичков.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-leaders" role="tabpanel" aria-labelledby="tab-btn-leaders">
+          <div class="leaders-grid">
+            <div class="card leader-card">
+              <div class="leader-role">Директор клуба</div>
+              <h3>Громов Андрей Сергеевич</h3>
+              <div class="leader-contacts">
+                <a href="tel:+78005550148">+7 (800) 555-01-48, доб. 101</a>
+                <a href="mailto:info@atribut-sport.example">info@atribut-sport.example</a>
+              </div>
+            </div>
+            <div class="card leader-card">
+              <div class="leader-role">Руководитель спортивных программ</div>
+              <h3>Соколова Марина Игоревна</h3>
+              <div class="leader-contacts">
+                <a href="tel:+78005550148">+7 (800) 555-01-48, доб. 102</a>
+                <a href="mailto:info@atribut-sport.example">info@atribut-sport.example</a>
+              </div>
+            </div>
+            <div class="card leader-card">
+              <div class="leader-role">Старший администратор и сервис</div>
+              <h3>Белов Дмитрий Олегович</h3>
+              <div class="leader-contacts">
+                <a href="tel:+78005550148">+7 (800) 555-01-48, доб. 103</a>
+                <a href="mailto:info@atribut-sport.example">info@atribut-sport.example</a>
+              </div>
+            </div>
+            <div class="card leader-card">
+              <div class="leader-role">Управляющий залами и безопасностью</div>
+              <h3>Крылова Елена Викторовна</h3>
+              <div class="leader-contacts">
+                <a href="tel:+78005550148">+7 (800) 555-01-48, доб. 104</a>
+                <a href="mailto:info@atribut-sport.example">info@atribut-sport.example</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-structure" role="tabpanel" aria-labelledby="tab-btn-structure">
+          <div class="org-chart">
+            <div class="org-top">
+              <div class="org-node">
+                <div class="leader-role">Коллегиальный орган</div>
+                <strong>Методический совет</strong>
+                <span>Планы тренировок и стандарты безопасности</span>
+              </div>
+              <div class="org-node is-lead">
+                <div class="leader-role">Управление клубом</div>
+                <strong>Директор СК «Атрибут»</strong>
+                <span>Громов А.С. · +7 (800) 555-01-48, доб. 101</span>
+              </div>
+              <div class="org-node">
+                <div class="leader-role">Коллегиальный орган</div>
+                <strong>Совет тренеров</strong>
+                <span>Календарь стартов и аттестации групп</span>
+              </div>
+            </div>
+            <div class="org-depts">
+              <div class="org-dept"><b>01</b><strong>Администрация и ресепшен</strong><span>Встреча гостей и запись · доб. 101</span></div>
+              <div class="org-dept"><b>02</b><strong>Спортивные направления</strong><span>7 секций для детей и взрослых</span></div>
+              <div class="org-dept"><b>03</b><strong>Методический отдел</strong><span>Контроль программ · доб. 102</span></div>
+              <div class="org-dept"><b>04</b><strong>Отдел записи и абонементов</strong><span>Расписание и продление · доб. 103</span></div>
+              <div class="org-dept"><b>05</b><strong>Эксплуатация залов и безопасность</strong><span>Инвентарь и охрана труда · доб. 104</span></div>
+              <div class="org-dept"><b>06</b><strong>Финансы и партнёрства</strong><span>Договоры и корпоративные группы</span></div>
+              <div class="org-dept"><b>07</b><strong>Медконтроль и спортпсихолог</strong><span>Допуски и восстановление</span></div>
+            </div>
+          </div>
+          <p class="footnote"><a class="text" href="#doc-05">Смотреть описание структуры и правил в разделе «Правила и условия» ↓</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sports">
+    <div class="wrap split">
+      <div>
+        <small>02 / 06 &nbsp; Направления</small>
+        <h2>Виды <br><em>спорта</em></h2>
+        <p>Раскройте нужное направление, чтобы увидеть филиалы, тренеров и встроенное расписание тренировок для детских и взрослых групп.</p>
+      </div>
+      <div class="list">
+  <details class="sport-item" id="sport-box">
+    <summary>
+      <span class="num">01</span>
+      <span class="sport-title">Бокс</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Тренировки для детей, подростков и взрослых: от постановки стойки и общей физподготовки до спаррингов и любительских турниров.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>СК «Атрибут Центр» (ул. Спортивная, 18) и бокс-клуб «Атрибут Ринг» (ул. Заводская, 11)</dd></div>
+        <div><dt>Тренеры</dt><dd>Орлов И.В. (ст. тренер, МС), Морозов Д.П. (1 кат.), Савельев Т.Р.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Дети 8–12 лет</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">16:30–18:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Подростки 13–17 лет</span>
+          <span class="schedule-days">Вт / Чт / Сб</span>
+          <span class="schedule-time">17:00–18:30</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Взрослые 18+</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">19:30–21:00</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="box">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="box">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="sport-item" id="sport-volleyball">
+    <summary>
+      <span class="num">02</span>
+      <span class="sport-title">Волейбол</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Командные тренировки в просторных игровых залах с отработкой техники приёма, подачи, блока и тактических связок.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>СК «Атрибут Центр» (ул. Спортивная, 18, игровые залы)</dd></div>
+        <div><dt>Тренеры</dt><dd>Волкова Н.С. (ст. тренер, высш. кат.), Лебедев М.А., Елисеева Д.И.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Юноши и девушки 10–14 лет</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">15:30–17:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Любители 18+ (база)</span>
+          <span class="schedule-days">Вт / Чт</span>
+          <span class="schedule-time">19:00–20:30</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Игровая группа (уверенный уровень)</span>
+          <span class="schedule-days">Сб</span>
+          <span class="schedule-time">12:00–14:00</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="volleyball">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="volleyball">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="sport-item" id="sport-judo">
+    <summary>
+      <span class="num">03</span>
+      <span class="sport-title">Дзюдо<span class="sport-badge">детские и адаптивные группы</span></span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Классическое дзюдо с безопасной постановкой страховки и бросков, а также инклюзивные группы адаптивной физподготовки.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>СК «Атрибут Центр» (ул. Спортивная, 18) и зал «Северный» (пр-т Победы, 42, к. 2)</dd></div>
+        <div><dt>Тренеры</dt><dd>Кузнецов Р.А. (ст. тренер), Тихонова А.О. (МСМК), Захаров Н.Д.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Младшая группа 6–9 лет</span>
+          <span class="schedule-days">Вт / Чт / Сб</span>
+          <span class="schedule-time">15:30–16:45</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Адаптивная группа (малая)</span>
+          <span class="schedule-days">Ср / Пт</span>
+          <span class="schedule-time">16:00–17:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Подростки и взрослые</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">18:30–20:00</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="judo">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="judo">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="sport-item" id="sport-weightlifting">
+    <summary>
+      <span class="num">04</span>
+      <span class="sport-title">Тяжёлая атлетика</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Техника рывка и толчка в специализированном зале помостов с контролем нагрузки и сопровождением тренера на каждом подходе.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>СК «Атрибут Центр» (ул. Спортивная, 18, зал помостов)</dd></div>
+        <div><dt>Тренеры</dt><dd>Ковалёв П.Н. (высш. кат., МС), Новиков А.Ю.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Начальная техника</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">17:00–18:30</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Основная группа</span>
+          <span class="schedule-days">Вт / Чт / Сб</span>
+          <span class="schedule-time">18:30–20:15</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="weightlifting">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="weightlifting">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="sport-item" id="sport-powerlifting">
+    <summary>
+      <span class="num">05</span>
+      <span class="sport-title">Пауэрлифтинг</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Силовое троеборье для новичков и опытных атлетов: присед, жим лёжа и становая тяга по индивидуальным тренировочным планам.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>СК «Атрибут Центр» (ул. Спортивная, 18, силовой зал)</dd></div>
+        <div><dt>Тренеры</dt><dd>Степанов В.Е. (высш. кат., МС), Фёдоров О.С.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Мини-группы 16+</span>
+          <span class="schedule-days">Вт / Чт</span>
+          <span class="schedule-time">19:30–21:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Открытый помост с тренером</span>
+          <span class="schedule-days">Сб</span>
+          <span class="schedule-time">11:00–13:00</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="powerlifting">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="powerlifting">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="sport-item" id="sport-football">
+    <summary>
+      <span class="num">06</span>
+      <span class="sport-title">Футбол и футзал<span class="sport-badge">крытый зал</span></span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Динамичные занятия по мини-футболу для школьных и любительских команд с регулярными товарищескими матчами.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>Зал «Северный» (пр-т Победы, 42, к. 2) и уличная площадка</dd></div>
+        <div><dt>Тренеры</dt><dd>Борисов А.И. (высш. кат.), Мельников Е.В.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Дети 7–11 лет</span>
+          <span class="schedule-days">Вт / Чт / Сб</span>
+          <span class="schedule-time">16:00–17:30</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Взрослые команды 18+</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">20:00–21:30</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="football">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="football">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details>
+
+  <details class="sport-item" id="sport-fencing">
+    <summary>
+      <span class="num">07</span>
+      <span class="sport-title">Фехтование<span class="sport-badge">новое направление</span></span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="sport-body">
+      <p>Рапира и шпага: развитие скорости реакции, координации, выносливости и тактического мышления. Инвентарь для старта выдаём в клубе.</p>
+      <dl class="sport-meta">
+        <div><dt>Филиалы</dt><dd>СК «Атрибут Центр» (ул. Спортивная, 18, дорожки)</dd></div>
+        <div><dt>Тренеры</dt><dd>Попова С.А. (ст. тренер, МС), Григорьев Г.М., Смирнова О.П.</dd></div>
+      </dl>
+      <div class="schedule-box">
+        <div class="schedule-head"><span>Расписание групп</span><span>демо</span></div>
+        
+        <div class="schedule-row">
+          <span class="schedule-group">Дети 9–13 лет</span>
+          <span class="schedule-days">Пн / Ср / Пт</span>
+          <span class="schedule-time">16:00–17:30</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Взрослые (новички)</span>
+          <span class="schedule-days">Вт / Чт</span>
+          <span class="schedule-time">19:30–21:00</span>
+        </div>
+        <div class="schedule-row">
+          <span class="schedule-group">Спарринги и дорожки</span>
+          <span class="schedule-days">Сб</span>
+          <span class="schedule-time">13:00–14:30</span>
+        </div>
+      </div>
+      <div class="sport-links">
+        <button type="button" class="btn outline btn--sm btn--util" data-goto-sport="fencing">Тренеры направления ↓</button>
+        <button type="button" class="btn btn--sm" data-enroll-sport="fencing">Записаться на пробную ↓</button>
+      </div>
+    </div>
+  </details></div>
+    </div>
+  </section>
+
+  <section id="coaches">
+    <div class="wrap">
+      <small>03 / 06 &nbsp; Наставники</small>
+      <div class="section-head">
+        <h2>Тренерский <em>состав</em></h2>
+        <p style="margin:0">18 тренеров по 7 видам спорта, включая мастеров спорта и профильных наставников детских групп.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Фильтр тренеров по видам спорта">
+        <button type="button" class="filter-btn is-active" aria-pressed="true" data-filter="all">Все (18)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="box">Бокс (3)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="volleyball">Волейбол (3)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="judo">Дзюдо (3)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="weightlifting">Тяжёлая атлетика (2)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="powerlifting">Пауэрлифтинг (2)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="football">Футбол (2)</button>
+        <button type="button" class="filter-btn" aria-pressed="false" data-filter="fencing">Фехтование (3)</button>
+      </div>
+
+      <div class="coaches-grid" id="coaches-grid">
+  <article class="coach-card" data-sport="box" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">ОИ</div>
+    <div class="coach-info">
+      <h3>Орлов Игорь Викторович</h3>
+      <div class="coach-meta"><span>Бокс</span> · <span>Старший тренер, МС</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="box" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">МД</div>
+    <div class="coach-info">
+      <h3>Морозов Денис Павлович</h3>
+      <div class="coach-meta"><span>Бокс</span> · <span>1 категория</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="box">
+    <div class="coach-avatar" aria-hidden="true">СТ</div>
+    <div class="coach-info">
+      <h3>Савельев Тимур Русланович</h3>
+      <div class="coach-meta"><span>Бокс</span> · <span>Тренер по боксу</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="volleyball" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">ВН</div>
+    <div class="coach-info">
+      <h3>Волкова Наталья Сергеевна</h3>
+      <div class="coach-meta"><span>Волейбол</span> · <span>Старший тренер, высшая категория</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="volleyball">
+    <div class="coach-avatar" aria-hidden="true">ЛМ</div>
+    <div class="coach-info">
+      <h3>Лебедев Максим Андреевич</h3>
+      <div class="coach-meta"><span>Волейбол</span> · <span>1 категория</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="volleyball">
+    <div class="coach-avatar" aria-hidden="true">ЕД</div>
+    <div class="coach-info">
+      <h3>Елисеева Дарья Игоревна</h3>
+      <div class="coach-meta"><span>Волейбол</span> · <span>Тренер игровых групп</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="judo" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">КР</div>
+    <div class="coach-info">
+      <h3>Кузнецов Роман Алексеевич</h3>
+      <div class="coach-meta"><span>Дзюдо</span> · <span>Старший тренер</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="judo" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">ТА</div>
+    <div class="coach-info">
+      <h3>Тихонова Анна Олеговна</h3>
+      <div class="coach-meta"><span>Дзюдо</span> · <span>Высшая категория, МСМК</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="judo">
+    <div class="coach-avatar" aria-hidden="true">ЗН</div>
+    <div class="coach-info">
+      <h3>Захаров Никита Дмитриевич</h3>
+      <div class="coach-meta"><span>Дзюдо</span> · <span>Адаптивные и детские группы</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="weightlifting" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">КП</div>
+    <div class="coach-info">
+      <h3>Ковалёв Павел Николаевич</h3>
+      <div class="coach-meta"><span>Тяжёлая атлетика</span> · <span>Высшая категория, МС</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="weightlifting">
+    <div class="coach-avatar" aria-hidden="true">НА</div>
+    <div class="coach-info">
+      <h3>Новиков Артём Юрьевич</h3>
+      <div class="coach-meta"><span>Тяжёлая атлетика</span> · <span>Тренер-преподаватель</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="powerlifting" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">СВ</div>
+    <div class="coach-info">
+      <h3>Степанов Виктор Евгеньевич</h3>
+      <div class="coach-meta"><span>Пауэрлифтинг</span> · <span>Высшая категория, МС</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="powerlifting">
+    <div class="coach-avatar" aria-hidden="true">ФО</div>
+    <div class="coach-info">
+      <h3>Фёдоров Олег Сергеевич</h3>
+      <div class="coach-meta"><span>Пауэрлифтинг</span> · <span>Тренер силовых программ</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="football" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">БА</div>
+    <div class="coach-info">
+      <h3>Борисов Алексей Иванович</h3>
+      <div class="coach-meta"><span>Футбол</span> · <span>Высшая категория</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="football">
+    <div class="coach-avatar" aria-hidden="true">МЕ</div>
+    <div class="coach-info">
+      <h3>Мельников Егор Владимирович</h3>
+      <div class="coach-meta"><span>Футбол</span> · <span>Тренер по футзалу</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="fencing" data-featured="1">
+    <div class="coach-avatar" aria-hidden="true">ПС</div>
+    <div class="coach-info">
+      <h3>Попова Светлана Андреевна</h3>
+      <div class="coach-meta"><span>Фехтование</span> · <span>Старший тренер, МС</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="fencing">
+    <div class="coach-avatar" aria-hidden="true">ГГ</div>
+    <div class="coach-info">
+      <h3>Григорьев Глеб Михайлович</h3>
+      <div class="coach-meta"><span>Фехтование</span> · <span>1 категория</span></div>
+    </div>
+  </article>
+
+  <article class="coach-card" data-sport="fencing">
+    <div class="coach-avatar" aria-hidden="true">СО</div>
+    <div class="coach-info">
+      <h3>Смирнова Ольга Петровна</h3>
+      <div class="coach-meta"><span>Фехтование</span> · <span>Тренер детских групп</span></div>
+    </div>
+  </article></div>
+
+      <div class="coaches-more">
+        <button type="button" class="btn outline btn--sm" id="coaches-expand">Показать всех тренеров (18)</button>
+        <span class="footnote" style="margin:0">Данные и фамилии вымышлены для демонстрации интерфейса · <a class="text" href="#join">Записаться на пробную ↓</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities">
+    <div class="wrap">
+      <small>04 / 06 &nbsp; Спортивная база</small>
+      <div class="section-head">
+        <h2>Три филиала <em>клуба</em></h2>
+        <p style="margin:0">Тренировки проходят в собственных оборудованных залах с удобной транспортной доступностью и парковкой.</p>
+      </div>
+
+      <div class="facilities-grid">
+        <article class="card facility-card">
+          <div class="leader-role">Главный корпус · Ресепшен</div>
+          <h3>СК «Атрибут Центр»</h3>
+          <p class="facility-addr">ул. Спортивная, д. 18</p>
+          <div class="facility-sports"><span>Бокс</span><span>Волейбол</span><span>Дзюдо</span><span>Тяжёлая атлетика</span><span>Пауэрлифтинг</span><span>Фехтование</span></div>
+          <ul class="facility-list">
+            <li>2 игровых зала с амортизирующим покрытием</li>
+            <li>Зал единоборств с татами и зоной разминки</li>
+            <li>Зал помостов и силовых стоек</li>
+            <li>Кабинет медконтроля и просторные раздевалки</li>
+          </ul>
+          <div class="facility-actions">
+            <button type="button" class="btn outline btn--sm" data-copy="ул. Спортивная, д. 18">Скопировать адрес</button>
+            <a class="btn btn--sm" href="#join">Записаться сюда ↓</a>
+          </div>
+        </article>
+
+        <article class="card facility-card">
+          <div class="leader-role">Северный район</div>
+          <h3>Зал «Северный»</h3>
+          <p class="facility-addr">пр-т Победы, д. 42, к. 2</p>
+          <div class="facility-sports"><span>Дзюдо</span><span>Футбол / футзал</span></div>
+          <ul class="facility-list">
+            <li>Универсальный крытый зал для футзала</li>
+            <li>Зона татами для детских и адаптивных групп</li>
+            <li>Открытая площадка для тренировок летом</li>
+          </ul>
+          <div class="facility-actions">
+            <button type="button" class="btn outline btn--sm" data-copy="пр-т Победы, д. 42, к. 2">Скопировать адрес</button>
+            <a class="btn btn--sm" href="#join">Записаться сюда ↓</a>
+          </div>
+        </article>
+
+        <article class="card facility-card">
+          <div class="leader-role">Специализированный зал</div>
+          <h3>Бокс-клуб «Атрибут Ринг»</h3>
+          <p class="facility-addr">ул. Заводская, д. 11</p>
+          <div class="facility-sports"><span>Бокс</span></div>
+          <ul class="facility-list">
+            <li>2 полноразмерных ринга и линия тяжёлых мешков</li>
+            <li>Зона кардио и функционального тренинга</li>
+            <li>Отдельные детские, женские и мужские группы</li>
+          </ul>
+          <div class="facility-actions">
+            <button type="button" class="btn outline btn--sm" data-copy="ул. Заводская, д. 11">Скопировать адрес</button>
+            <a class="btn btn--sm" href="#join">Записаться сюда ↓</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <small>05 / 06 &nbsp; Запись</small>
+      <h2>Запись на <em>пробную</em></h2>
+      <div class="join-grid">
+        <div>
+          <div class="steps">
+            <article class="step-card"><b>01</b><h3>Выберите направление и зал</h3><p>Посмотрите <a href="#sports">расписание</a> по 7 видам спорта и выберите удобный филиал: «Центр», «Северный» или «Ринг».</p></article>
+            <article class="step-card"><b>02</b><h3>Оставьте заявку на пробную</h3><p>Заполните помощник записи справа или позвоните в <a href="#contacts">клуб</a> (+7 800 555-01-48). Первое занятие бесплатно.</p></article>
+            <article class="step-card"><b>03</b><h3>Подготовьте форму и справку</h3><p>На пробную нужна сменная форма и кроссовки. Для регулярных занятий — справка о допуске (приказ Минздрава РФ № 1144н).</p></article>
+            <article class="step-card"><b>04</b><h3>Выберите абонемент</h3><p>После знакомства с тренером подберём удобный формат занятий в <a href="#doc-04">тарифах и правилах клуба ↓</a>.</p></article>
+          </div>
+          <div class="join-links">
+            <a class="btn outline btn--sm btn--util" href="#doc-03">Правила посещения ↓</a>
+            <a class="btn outline btn--sm btn--util" href="#doc-04">Форматы абонементов ↓</a>
+          </div>
+          <p class="footnote">Это демонстрационный сайт: телефон, почта, адреса и расписание носят условный характер и созданы для показа интерактивных возможностей.</p>
+        </div>
+
+        <div class="form-card">
+          <h3>Помощник записи</h3>
+          <p>Выберите направление — покажем филиалы и расписание, а также сформируем готовый текст заявки.</p>
+          <form id="enroll-form" novalidate>
+            <div class="field">
+              <label for="enroll-sport">Вид спорта</label>
+              <select id="enroll-sport" required aria-describedby="err-sport">
+                <option value="">Выберите направление...</option>
+                <option value="box">Бокс</option>
+                <option value="volleyball">Волейбол</option>
+                <option value="judo">Дзюдо (детские и адаптивные группы)</option>
+                <option value="weightlifting">Тяжёлая атлетика</option>
+                <option value="powerlifting">Пауэрлифтинг</option>
+                <option value="football">Футбол / футзал</option>
+                <option value="fencing">Фехтование</option>
+              </select>
+              <span class="field-err" id="err-sport" role="alert"></span>
+            </div>
+
+            <div id="helper-info" class="helper-info" hidden aria-live="polite"></div>
+
+            <div class="field">
+              <label for="enroll-name">Имя участника или родителя</label>
+              <input id="enroll-name" type="text" autocomplete="name" placeholder="Например, Ольга Соколова" required aria-describedby="err-name">
+              <span class="field-err" id="err-name" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="enroll-phone">Телефон для связи</label>
+              <input id="enroll-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (900) 000-00-00" required aria-describedby="err-phone">
+              <span class="field-err" id="err-phone" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="enroll-age">Возраст (необязательно)</label>
+              <input id="enroll-age" type="number" min="4" max="75" inputmode="numeric" placeholder="Например, 12">
+            </div>
+            <label class="check-field">
+              <input type="checkbox" id="enroll-consent" required aria-describedby="err-consent">
+              <span>Соглашаюсь на обработку персональных данных в обращении согласно Федеральному закону № 152-ФЗ «О персональных данных».</span>
+            </label>
+            <span class="field-err" id="err-consent" role="alert"></span>
+            <div class="form-actions">
+              <button type="submit" class="btn" style="width:100%">Подготовить заявку <b>↘</b></button>
+            </div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            <div id="helper-ready" class="helper-ready" hidden>
+              <pre id="helper-text"></pre>
+              <div class="helper-ready-actions">
+                <a id="helper-mailto" class="btn btn--sm" href="mailto:info@atribut-sport.example">Открыть письмо в почте ↗</a>
+                <button type="button" id="helper-copy" class="btn outline btn--sm btn--util">Скопировать текст</button>
+                <a class="btn outline btn--sm btn--util" href="tel:+78005550148">Позвонить +7 (800) 555-01-48</a>
+              </div>
+            </div>
+            <p class="demo-note">Это демонстрационная версия сайта. Форма работает локально в браузере, не собирает и не отправляет персональные данные на сервер.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap split">
+      <div>
+        <small>06 / 06 &nbsp; Сведения</small>
+        <h2>Правила и <br><em>условия</em></h2>
+        <p>Короткая справочная по жизни клуба: новости и старты, медицинский допуск, абонементы, структура и график работы всех залов.</p>
+      </div>
+      <div class="docs-list">
+  <details class="doc-item" id="doc-01">
+    <summary>
+      <span class="num">01</span>
+      <span class="doc-title">Новости и старты клуба</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="doc-body">
+      
+      <ul class="doc-news">
+        <li><strong>Открытый ринг выходного дня:</strong> дружеские спарринги по боксу для новичков и опытных любителей в зале «Атрибут Ринг».</li>
+        <li><strong>Набор в детские группы:</strong> открыта запись на новый сезон по дзюдо (6–9 лет), волейболу и фехтованию.</li>
+        <li><strong>Мастер-класс по рывку и толчку:</strong> разбор техники со старшим тренером Ковалёвым П.Н. для всех владельцев абонементов.</li>
+        <li><strong>Товарищеский турнир по футзалу:</strong> 8 любительских команд встретятся в зале «Северный» в ближайшую субботу.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="doc-item" id="doc-02">
+    <summary>
+      <span class="num">02</span>
+      <span class="doc-title">О клубе и методике (с 2012 года)</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="doc-body">
+      
+      <p>Спортклуб «Атрибут» объединяет олимпийские и силовые дисциплины под одной крышей: от безопасного детского старта до подготовки к любительским и региональным стартам. Все залы оснащены профильным покрытием, инвентарём и раздевалками с душевыми.</p>
+      <div class="doc-actions"><a class="btn outline btn--sm" href="#club">К разделу «О клубе» ↑</a></div>
+    </div>
+  </details>
+
+  <details class="doc-item" id="doc-03">
+    <summary>
+      <span class="num">03</span>
+      <span class="doc-title">Правила посещения и медицинский допуск</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="doc-body">
+      
+      <p>Для занятий в спортивных секциях необходимы сменная спортивная форма, обувь по типу покрытия зала и действующее медицинское заключение о допуске к занятиям спортом (приказ Минздрава РФ № 1144н). Для первой пробной тренировки достаточно анкеты здоровья на ресепшене.</p>
+    </div>
+  </details>
+
+  <details class="doc-item" id="doc-04">
+    <summary>
+      <span class="num">04</span>
+      <span class="doc-title">Пробное занятие и форматы абонементов</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="doc-body">
+      
+      <div class="staff-table">
+        <div><strong>Пробная тренировка — 0 ₽</strong><span>Любое из 7 направлений на выбор по предварительной записи через помощник ниже</span></div>
+        <div><strong>Абонемент «Старт» (8 занятий)</strong><span>Подходит для 2 тренировок в неделю в одной выбранной секции</span></div>
+        <div><strong>Абонемент «База» (12 занятий)</strong><span>Оптимальный график 3 раза в неделю, заморозка до 14 дней</span></div>
+        <div><strong>Абонемент «Мультиклуб» (безлимит)</strong><span>Доступ ко всем 3 филиалам и открытому помосту в часы клуба</span></div>
+      </div>
+    </div>
+  </details>
+
+  <details class="doc-item" id="doc-05">
+    <summary>
+      <span class="num">05</span>
+      <span class="doc-title">Структура управления клуба</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="doc-body">
+      
+      <p>Управленческая команда клуба включает администрацию, методический совет, совет тренеров, отдел записи и абонементов, службу эксплуатации залов и безопасности, финансовый блок и кабинет медконтроля. Подробная схема показана во вкладке «Структура» в разделе «О клубе».</p>
+      <div class="doc-actions"><a class="btn outline btn--sm" href="#club">Открыть раздел «О клубе» ↑</a></div>
+    </div>
+  </details>
+
+  <details class="doc-item" id="doc-06">
+    <summary>
+      <span class="num">06</span>
+      <span class="doc-title">Режим работы и связь с администрацией</span>
+      <span class="arrow" aria-hidden="true">+</span>
+    </summary>
+    <div class="doc-body">
+      
+      <div class="staff-table">
+        <div><strong>Все филиалы (ежедневно)</strong><span>Пн–Вс 08:00–22:00, без перерывов и выходных</span></div>
+        <div><strong>Единый телефон клуба</strong><span>+7 (800) 555-01-48 (доб. 101 — ресепшен, 102 — запись, 103 — залы)</span></div>
+        <div><strong>Электронная почта</strong><span>info@atribut-sport.example</span></div>
+      </div>
+    </div>
+  </details></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <small>Контакты &nbsp; / &nbsp; Ресепшен</small>
+      <div class="phone-row">
+        <a class="phone" href="tel:+78005550148">+7 (800) 555-01-48</a>
+      </div>
+      <p class="contacts-meta">Единая справочная, доб. 101 (запись на пробную — доб. 102) · Ежедневно 08:00–22:00<br>ул. Спортивная, д. 18 · СК «Атрибут Центр»</p>
+      <div class="links">
+        <a class="btn" href="mailto:info@atribut-sport.example">Написать в клуб <b>↗</b></a>
+        <a class="btn outline" href="#sports">Выбрать направление <b>↓</b></a>
+      </div>
+
+      <footer>
+        <div class="footer-nav">
+          <details class="pd-policy">
+            <summary class="footer-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3Z"/><path d="M9.5 12l1.7 1.7 3.5-3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Политика ПДн (152-ФЗ)
+            </summary>
+            <p>Настоящий демо-сайт работает статически в браузере и не собирает, не хранит и не передаёт персональные данные на сервер. Настройки версии для слабовидящих (ГОСТ Р 52872) и отметка о прочтении cookie-уведомления сохраняются только локально в вашем браузере.</p>
+          </details>
+          <a class="footer-pill" href="../../#examples">← Вернуться в портфолио</a>
+        </div>
+        <a class="footer-pill" href="#top">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Наверх
+        </a>
+        <div class="footer-meta">
+          <span>© 2012–2026 Спортклуб «Атрибут» · Демо-проект для портфолио</span>
+          <span>info@atribut-sport.example · +7 (800) 555-01-48</span>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div id="cookie-banner" class="cookie-banner" role="region" aria-label="Уведомление о cookie и 152-ФЗ">
+  <p>Сайт использует локальное хранилище и технические cookie для сохранения настроек доступности (ГОСТ Р 52872) в соответствии с 152-ФЗ.</p>
+  <button type="button" class="btn btn--sm" id="cookie-accept">Понятно</button>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  const showToast = (msg) => {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+  };
+
+  /* Автораскрытие аккордеонов #doc-* и #sport-* по якорным ссылкам */
+  const openDetailsByHash = (hash) => {
+    if (!hash || (!hash.startsWith('#doc-') && !hash.startsWith('#sport-'))) return;
+    const target = document.querySelector(hash);
+    if (target && target.tagName === 'DETAILS') {
+      target.open = true;
+    }
+  };
+  document.querySelectorAll('a[href^="#doc-"], a[href^="#sport-"]').forEach((link) => {
+    link.addEventListener('click', () => openDetailsByHash(link.getAttribute('href')));
+  });
+  if (location.hash) openDetailsByHash(location.hash);
+  window.addEventListener('hashchange', () => openDetailsByHash(location.hash));
+
+  /* Подсветка активного раздела в шапке (scroll-spy) */
+  const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+  const observedSections = navLinks
+    .map((a) => document.querySelector(a.getAttribute('href')))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = '#' + entry.target.id;
+        navLinks.forEach((a) => {
+          const cur = a.getAttribute('href') === id;
+          a.classList.toggle('is-current', cur);
+          if (cur) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+    observedSections.forEach((sec) => spy.observe(sec));
+  }
+
+  /* Мобильное меню с удержанием фокуса */
+  const burgerBtn = document.getElementById('burger-btn');
+  const drawer = document.getElementById('mobile-drawer');
+  const drawerClose = document.getElementById('drawer-close');
+  const setDrawer = (open) => {
+    drawer.classList.toggle('is-open', open);
+    drawer.setAttribute('aria-hidden', String(!open));
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      setTimeout(() => drawerClose.focus(), 20);
+    } else {
+      burgerBtn.focus();
+    }
+  };
+  burgerBtn.addEventListener('click', () => setDrawer(true));
+  drawerClose.addEventListener('click', () => setDrawer(false));
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+  document.addEventListener('keydown', (e) => {
+    if (!drawer.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      setDrawer(false);
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'));
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  /* Вкладки О клубе с поддержкой клавиатуры */
+  const tabBtns = Array.from(document.querySelectorAll('[data-tab]'));
+  const activateTab = (btn, moveFocus) => {
+    const id = btn.getAttribute('data-tab');
+    tabBtns.forEach((b) => {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-selected', String(active));
+      b.setAttribute('tabindex', active ? '0' : '-1');
+    });
+    document.querySelectorAll('.tab-panel').forEach((p) => {
+      p.classList.toggle('is-active', p.id === 'tab-' + id);
+    });
+    if (moveFocus) btn.focus();
+  };
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn, false));
+    btn.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabBtns[(idx + 1) % tabBtns.length];
+      else if (e.key === 'ArrowLeft') next = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+      else if (e.key === 'Home') next = tabBtns[0];
+      else if (e.key === 'End') next = tabBtns[tabBtns.length - 1];
+      if (next) {
+        e.preventDefault();
+        activateTab(next, true);
+      }
+    });
+  });
+
+  /* Фильтр тренеров */
+  const coachCards = Array.from(document.querySelectorAll('#coaches-grid .coach-card'));
+  const expandBtn = document.getElementById('coaches-expand');
+  let activeSport = 'all';
+  let showAllCoaches = false;
+
+  const renderCoaches = () => {
+    coachCards.forEach((card) => {
+      const match = activeSport === 'all' || card.getAttribute('data-sport') === activeSport;
+      const featuredOk = activeSport !== 'all' || showAllCoaches || card.hasAttribute('data-featured');
+      const visible = match && featuredOk;
+      card.classList.toggle('is-hidden', !visible);
+    });
+    if (activeSport === 'all') {
+      expandBtn.style.display = 'inline-flex';
+      expandBtn.textContent = showAllCoaches ? 'Свернуть до 9 тренеров' : 'Показать всех тренеров (18)';
+    } else {
+      expandBtn.style.display = 'none';
+    }
+  };
+
+  document.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSport = btn.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      renderCoaches();
+    });
+  });
+  expandBtn.addEventListener('click', () => {
+    showAllCoaches = !showAllCoaches;
+    renderCoaches();
+  });
+  document.querySelectorAll('[data-goto-sport]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sport = btn.getAttribute('data-goto-sport');
+      const targetFilter = document.querySelector('[data-filter="' + sport + '"]');
+      if (targetFilter) targetFilter.click();
+      document.getElementById('coaches').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  renderCoaches();
+
+  /* Копирование адресов и текста */
+  const copyText = (txt, msg) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg || ('Скопировано: ' + txt))).catch(() => showToast(txt));
+    } else {
+      showToast(txt);
+    }
+  };
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', () => copyText(btn.getAttribute('data-copy')));
+  });
+
+  /* Помощник записи с 152-ФЗ и mailto */
+  const SPORT_HELPER = {
+    box: { name: 'Бокс', places: 'СК «Атрибут Центр» (ул. Спортивная, 18) и бокс-клуб «Атрибут Ринг» (ул. Заводская, 11)', time: 'Пн/Ср/Пт 16:30–21:00, Вт/Чт/Сб 17:00–18:30' },
+    volleyball: { name: 'Волейбол', places: 'СК «Атрибут Центр» (ул. Спортивная, 18, игровые залы)', time: 'Пн/Ср/Пт 15:30–17:00, Вт/Чт 19:00–20:30, Сб 12:00–14:00' },
+    judo: { name: 'Дзюдо (детские и адаптивные группы)', places: 'СК «Атрибут Центр» (ул. Спортивная, 18) и зал «Северный» (пр-т Победы, 42, к. 2)', time: 'Пн/Ср/Пт 16:00–20:00, Вт/Чт/Сб 15:30–16:45' },
+    weightlifting: { name: 'Тяжёлая атлетика', places: 'СК «Атрибут Центр» (ул. Спортивная, 18, зал помостов)', time: 'Пн/Ср/Пт 17:00–18:30, Вт/Чт/Сб 18:30–20:15' },
+    powerlifting: { name: 'Пауэрлифтинг', places: 'СК «Атрибут Центр» (ул. Спортивная, 18, силовой зал)', time: 'Вт/Чт 19:30–21:00, Сб 11:00–13:00' },
+    football: { name: 'Футбол / футзал', places: 'Зал «Северный» (пр-т Победы, 42, к. 2)', time: 'Вт/Чт/Сб 16:00–17:30, Пн/Ср/Пт 20:00–21:30' },
+    fencing: { name: 'Фехтование', places: 'СК «Атрибут Центр» (ул. Спортивная, 18, дорожки)', time: 'Пн/Ср/Пт 16:00–17:30, Вт/Чт 19:30–21:00, Сб 13:00–14:30' },
+  };
+  const form = document.getElementById('enroll-form');
+  const sportEl = document.getElementById('enroll-sport');
+  const nameEl = document.getElementById('enroll-name');
+  const phoneEl = document.getElementById('enroll-phone');
+  const ageEl = document.getElementById('enroll-age');
+  const consentEl = document.getElementById('enroll-consent');
+  const helperInfo = document.getElementById('helper-info');
+  const helperReady = document.getElementById('helper-ready');
+  const helperText = document.getElementById('helper-text');
+  const helperMailto = document.getElementById('helper-mailto');
+  const helperCopy = document.getElementById('helper-copy');
+  const formStatus = document.getElementById('form-status');
+  let generatedBody = '';
+
+  const updateHelperInfo = () => {
+    const info = SPORT_HELPER[sportEl.value];
+    if (!info) {
+      helperInfo.hidden = true;
+      helperInfo.innerHTML = '';
+      return;
+    }
+    helperInfo.hidden = false;
+    helperInfo.innerHTML =
+      '<strong>' + info.name + ' · первая пробная тренировка бесплатно</strong>' +
+      '<div>Филиалы: ' + info.places + '</div>' +
+      '<div>График: ' + info.time + '</div>' +
+      '<div class="helper-info-links">' +
+        '<a href="#sport-' + sportEl.value + '">Полное расписание ↑</a>' +
+        '<a href="#doc-04">Абонементы клуба ↓</a>' +
+      '</div>';
+  };
+  sportEl.addEventListener('change', () => {
+    updateHelperInfo();
+    sportEl.removeAttribute('aria-invalid');
+    document.getElementById('err-sport').textContent = '';
+  });
+  document.querySelectorAll('[data-enroll-sport]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      sportEl.value = btn.getAttribute('data-enroll-sport');
+      updateHelperInfo();
+      document.getElementById('join').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => nameEl.focus({ preventScroll: true }), 450);
+    });
+  });
+
+  const clearFieldErr = (el, errId) => {
+    el.addEventListener('input', () => {
+      el.removeAttribute('aria-invalid');
+      document.getElementById(errId).textContent = '';
+    });
+  };
+  clearFieldErr(nameEl, 'err-name');
+  clearFieldErr(phoneEl, 'err-phone');
+  consentEl.addEventListener('change', () => {
+    consentEl.removeAttribute('aria-invalid');
+    document.getElementById('err-consent').textContent = '';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const sport = sportEl.value;
+    const name = nameEl.value.trim();
+    const phone = phoneEl.value.trim();
+    const digits = phone.replace(/\D/g, '');
+    const age = ageEl.value.trim();
+    const consent = consentEl.checked;
+
+    [
+      [sportEl, 'err-sport'],
+      [nameEl, 'err-name'],
+      [phoneEl, 'err-phone'],
+      [consentEl, 'err-consent'],
+    ].forEach(([el, id]) => {
+      el.removeAttribute('aria-invalid');
+      document.getElementById(id).textContent = '';
+    });
+    formStatus.className = 'form-status';
+    formStatus.textContent = '';
+    helperReady.hidden = true;
+
+    let firstBad = null;
+    if (!sport) {
+      sportEl.setAttribute('aria-invalid', 'true');
+      document.getElementById('err-sport').textContent = 'Выберите спортивное направление.';
+      firstBad = firstBad || sportEl;
+    }
+    if (name.length < 2) {
+      nameEl.setAttribute('aria-invalid', 'true');
+      document.getElementById('err-name').textContent = 'Укажите имя участника или родителя.';
+      firstBad = firstBad || nameEl;
+    }
+    if (digits.length < 10) {
+      phoneEl.setAttribute('aria-invalid', 'true');
+      document.getElementById('err-phone').textContent = 'Введите корректный номер телефона (минимум 10 цифр).';
+      firstBad = firstBad || phoneEl;
+    }
+    if (!consent) {
+      consentEl.setAttribute('aria-invalid', 'true');
+      document.getElementById('err-consent').textContent = 'Подтвердите согласие на обработку персональных данных по 152-ФЗ.';
+      firstBad = firstBad || consentEl;
+    }
+    if (firstBad) {
+      formStatus.classList.add('is-err');
+      formStatus.textContent = 'Исправьте отмеченные поля выше.';
+      firstBad.focus();
+      return;
+    }
+
+    const info = SPORT_HELPER[sport];
+    generatedBody = [
+      'Здравствуйте!',
+      'Хочу записаться на пробную тренировку в спортклуб «Атрибут».',
+      '',
+      'Направление: ' + info.name,
+      'Филиалы: ' + info.places,
+      'Контактное лицо: ' + name,
+      'Телефон: ' + phone,
+      age ? ('Возраст: ' + age + ' лет') : null,
+    ].filter(Boolean).join('\n');
+
+    const subject = 'Запись на пробную: ' + info.name + ' (' + name + ')';
+    helperMailto.href = 'mailto:info@atribut-sport.example?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(generatedBody);
+    helperText.textContent = generatedBody;
+    helperReady.hidden = false;
+    formStatus.classList.add('is-ok');
+    formStatus.textContent = 'Заявка готова (демо) — можно скопировать текст или открыть письмо.';
+  });
+
+  helperCopy.addEventListener('click', () => {
+    if (generatedBody) copyText(generatedBody, 'Текст заявки скопирован');
+  });
+
+  /* Cookie-баннер 152-ФЗ */
+  const cookieBanner = document.getElementById('cookie-banner');
+  const cookieAccept = document.getElementById('cookie-accept');
+  try {
+    if (localStorage.getItem('atribut_cookie_ok') === '1') cookieBanner.classList.add('is-hidden');
+  } catch {}
+  cookieAccept.addEventListener('click', () => {
+    cookieBanner.classList.add('is-hidden');
+    try { localStorage.setItem('atribut_cookie_ok', '1'); } catch {}
+  });
+
+  /* Версия для слабовидящих ГОСТ Р 52872 */
+  const a11yOpenBtn = document.getElementById('a11y-open');
+  const a11yMobileBtn = document.getElementById('a11y-mobile-open');
+  const toggleImgBtn = document.getElementById('a11y-toggle-img');
+  const resetBtn = document.getElementById('a11y-reset');
+  const state = { on: false, open: false, fs: 'md', theme: 'wb', noImg: false };
+
+  const applyA11y = () => {
+    root.classList.toggle('a11y-open', state.open);
+    root.classList.toggle('a11y-on', state.on);
+    root.classList.remove('a11y-fs-md', 'a11y-fs-lg', 'a11y-fs-xl', 'a11y-theme-wb', 'a11y-theme-bw', 'a11y-theme-blue');
+    if (state.on) {
+      root.classList.add('a11y-fs-' + state.fs, 'a11y-theme-' + state.theme);
+    }
+    root.classList.toggle('a11y-no-img', state.on && state.noImg);
+    a11yOpenBtn.setAttribute('aria-pressed', String(state.open || state.on));
+    a11yOpenBtn.setAttribute('aria-label', state.on ? 'Выключить версию для слабовидящих' : 'Включить версию для слабовидящих');
+    a11yOpenBtn.setAttribute('title', state.on ? 'Выключить версию для слабовидящих (ГОСТ Р 52872)' : 'Версия для слабовидящих (ГОСТ Р 52872)');
+    toggleImgBtn.setAttribute('aria-pressed', String(state.noImg));
+    toggleImgBtn.textContent = state.noImg ? 'Изображения: выкл' : 'Изображения: вкл';
+    document.querySelectorAll('[data-a11y-fs]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-a11y-fs') === state.fs)));
+    document.querySelectorAll('[data-a11y-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-a11y-theme') === state.theme)));
+    try { localStorage.setItem('atribut_a11y', JSON.stringify(state)); } catch {}
+  };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('atribut_a11y') || 'null');
+    if (saved && saved.on) Object.assign(state, saved);
+  } catch {}
+  applyA11y();
+
+  const openPanel = () => {
+    if (state.on) {
+      Object.assign(state, { on: false, open: false });
+    } else {
+      state.on = true;
+      state.open = true;
+    }
+    applyA11y();
+  };
+  a11yOpenBtn.addEventListener('click', openPanel);
+  a11yMobileBtn.addEventListener('click', () => {
+    setDrawer(false);
+    state.open = true;
+    state.on = true;
+    applyA11y();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  document.querySelectorAll('[data-a11y-fs]').forEach((b) => b.addEventListener('click', () => {
+    state.on = true;
+    state.fs = b.getAttribute('data-a11y-fs');
+    applyA11y();
+  }));
+  document.querySelectorAll('[data-a11y-theme]').forEach((b) => b.addEventListener('click', () => {
+    state.on = true;
+    state.theme = b.getAttribute('data-a11y-theme');
+    applyA11y();
+  }));
+  toggleImgBtn.addEventListener('click', () => {
+    state.on = true;
+    state.noImg = !state.noImg;
+    applyA11y();
+  });
+  resetBtn.addEventListener('click', () => {
+    Object.assign(state, { on: false, open: false, fs: 'md', theme: 'wb', noImg: false });
+    applyA11y();
+  });
+})();
+</script>
+</body>
+</html>
