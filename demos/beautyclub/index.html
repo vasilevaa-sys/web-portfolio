@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Бьюти-Клуб Кристины Ворк — закрытый клуб визажистов и мастеров по причёскам (демо)</title>
+    <meta
+      name="description"
+      content="Демо-сайт закрытого клуба визажистов и мастеров по причёскам «Бьюти-Клуб Кристины Ворк»: 2.5D-параллакс, библиотека уроков, слайдер ДО/ПОСЛЕ, афиша эфиров и выбор тарифа."
+    />
+    <meta name="theme-color" content="#F7F4EF" />
+
+    <!-- Open Graph -->
+    <meta
+      property="og:title"
+      content="Бьюти-Клуб Кристины Ворк — закрытый клуб визажистов и мастеров по причёскам"
+    />
+    <meta
+      property="og:description"
+      content="Ежемесячные уроки, разборы работ, продвижение и сильное комьюнити визажистов и мастеров по причёскам."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:image" content="./images/hero-editorial.jpg" />
+
+    <!-- Preload LCP 2.5D parallax layers -->
+    <link rel="preload" as="image" type="image/png" href="./images/parallax/hero-backdrop.png" />
+    <link rel="preload" as="image" type="image/png" href="./images/parallax/hero-subject.png" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237D1935'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F7F4EF' font-family='Georgia, serif' font-size='26' letter-spacing='1'%3E%D0%9A%D0%92%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Local Fonts: Cormorant Garamond & Jost (Cyrillic + Latin) -->
+    <link rel="stylesheet" href="./assets/fonts.css" />
+    <link rel="stylesheet" href="./assets/app.css" />
+
+    <!-- Demo portfolio bar styling -->
+    <style>
+      .top-demo-bar {
+        background: #EDE8E0;
+        border-bottom: 1px solid rgba(22, 20, 19, 0.1);
+        font-family: "Jost", system-ui, -apple-system, sans-serif;
+        font-size: 13px;
+        line-height: 1.2;
+        color: #4B443F;
+      }
+      .top-demo-bar-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 9px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      @media (min-width: 640px) {
+        .top-demo-bar-inner { padding: 9px 32px; }
+      }
+      @media (min-width: 1024px) {
+        .top-demo-bar-inner { padding: 9px 40px; }
+      }
+      .top-demo-bar a {
+        color: #161413;
+        text-decoration: none;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: color 0.18s ease;
+      }
+      .top-demo-bar a:hover {
+        color: #7D1935;
+      }
+      .top-demo-bar-meta {
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        color: #5E554F;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @media (max-width: 520px) {
+        .top-demo-bar-meta { display: none; }
+      }
+      .demo-toast {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(125, 25, 53, 0.25);
+        background: rgba(125, 25, 53, 0.06);
+        color: #161413;
+        font-family: "Jost", system-ui, sans-serif;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+    </style>
+
+    <!-- Structured Data (fictional demo project) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "name": "Бьюти-Клуб Кристины Ворк",
+            "founder": {
+              "@type": "Person",
+              "name": "Кристина Ворк"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "name": "Бьюти-Клуб Кристины Ворк",
+            "inLanguage": "ru"
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="./assets/app.js"></script>
+  </head>
+  <body>
+    <div class="top-demo-bar" role="region" aria-label="Навигация портфолио">
+      <div class="top-demo-bar-inner">
+        <a href="../../">← Вернуться в портфолио</a>
+        <span class="top-demo-bar-meta">Демо-проект · Бьюти-Клуб Кристины Ворк</span>
+      </div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>
