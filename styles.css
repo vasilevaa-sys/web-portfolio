@@ -1031,6 +1031,18 @@ code {
     width: min(100% - 32px, var(--container));
   }
 
+  .brand {
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 25px;
+  }
+
+  .brand-sub {
+    font-size: 13px;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
