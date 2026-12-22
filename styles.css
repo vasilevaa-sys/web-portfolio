@@ -46,6 +46,27 @@ html {
   color-scheme: dark;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-color: #2f3441 var(--bg);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2f3441;
+  border-radius: 999px;
+  border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #484f62;
 }
 
 body {
@@ -163,6 +184,9 @@ code {
 }
 
 .nav a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   text-decoration: none;
   color: var(--ink-secondary);
   font-size: 14px;
@@ -184,8 +208,8 @@ code {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   background: var(--surface-elevated);
@@ -1066,10 +1090,16 @@ code {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .demo-item,
+  .demo-thumb img,
+  .btn {
+    transition-property: background-color, border-color, color, opacity;
+    transition-duration: 120ms;
+  }
+
+  .demo-item:hover,
+  .demo-item:hover .demo-thumb img,
+  .btn:active {
+    transform: none;
   }
 }

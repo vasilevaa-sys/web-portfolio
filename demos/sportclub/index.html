@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Спортклуб «Атрибут» — 7 видов спорта и 3 филиала (демо)</title>
 <meta name="description" content="Демо-сайт многопрофильного спортклуба «Атрибут»: 7 направлений спорта, 3 филиала, 18 тренеров, встроенное расписание, помощник записи и версия для слабовидящих (ГОСТ Р 52872).">
+<meta property="og:title" content="Спортклуб «Атрибут» — 7 видов спорта и 3 филиала">
+<meta property="og:description" content="Многопрофильный спортклуб: 7 направлений, расписание групп, фильтр тренеров и версия для слабовидящих (ГОСТ Р 52872).">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://vasilevaa-sys.github.io/web-portfolio/assets/atribut-hero.jpg">
 <link rel="icon" type="image/png" href="../../assets/favicon.png">
 <style>
 @font-face{font-family:U;src:url('./assets/display.ttf');font-weight:900;font-style:normal;font-display:swap}
@@ -342,7 +346,14 @@ footer{justify-content:space-between;flex-wrap:wrap;font:500 14.5px/1.4 var(--ui
   .phone-row{gap:10px}
   .phone{font-size:clamp(18px,4.8vw,29px);line-height:1.1;max-width:100%;overflow-wrap:anywhere}
   footer{margin-top:46px;padding-bottom:56px}
-  .cookie-banner{left:14px;right:14px;bottom:14px;max-width:none;flex-direction:column;align-items:stretch}
+  .cookie-banner{left:12px;right:12px;bottom:12px;max-width:none;flex-direction:row;align-items:center;padding:10px 12px;gap:10px;border-radius:14px}
+  .cookie-banner p{font-size:11.5px;line-height:1.35}
+  .cookie-banner .btn--sm{min-height:38px;padding:0 14px;flex-shrink:0}
+  .demo-bar-tag{display:none}
+  .demo-bar-inner{min-height:34px;padding-block:0}
+  .demo-bar a{min-height:34px}
+  .hero small{flex-wrap:wrap;gap:6px 10px;letter-spacing:.08em}
+  .hero small .meta-sep{display:none}
 }
 @media(max-width:440px){
   .wrap{width:min(92%,1320px)}
@@ -353,7 +364,7 @@ footer{justify-content:space-between;flex-wrap:wrap;font:500 14.5px/1.4 var(--ui
   .icon-btn{width:44px;height:44px;border-radius:11px}
   header .btn{min-height:44px;padding:0 11px;font-size:11.5px;gap:4px;border-radius:12px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gear{animation:none!important}.btn,.tab-btn,.filter-btn,.a11y-btn,a{transition-property:background-color,border-color,color,opacity;transition-duration:120ms}}
 
 /* Режимы ГОСТ Р 52872 */
 html.a11y-fs-lg{--fs-scale:1.16;font-size:18.5px}
@@ -489,7 +500,7 @@ html.a11y-on .schedule-row{border-color:var(--a11y-fg)!important}
     <div class="ghost" aria-hidden="true">АТРИБУТ</div>
     <div class="wrap">
       <div>
-        <small>с 2012 года &nbsp; / &nbsp; 7 направлений &nbsp; / &nbsp; 3 филиала</small>
+        <small><span>с 2012 года</span><span class="meta-sep" aria-hidden="true">/</span><span>7 направлений</span><span class="meta-sep" aria-hidden="true">/</span><span>3 филиала</span></small>
         <h1>Атрибут</h1>
         <div class="sub">Многопрофильный<br><em>спортивный клуб</em></div>
         <p class="hero-trust">Первая пробная тренировка бесплатно · детские и взрослые группы · 3 спортивных зала</p>
