@@ -112,22 +112,28 @@ textarea {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 14px;
   white-space: nowrap;
 }
 
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  background: var(--ink);
-  color: #ffffff;
+.brand-logo {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+.brand-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--line-strong);
+}
+
+.brand-sub {
+  color: var(--ink-secondary);
+  font-weight: 500;
 }
 
 .nav {
