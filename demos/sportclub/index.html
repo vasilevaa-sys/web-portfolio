@@ -110,12 +110,7 @@ p{color:var(--muted);margin:18px 0;max-width:54ch}
 .text{color:var(--o);text-decoration:underline;text-underline-offset:5px;font-weight:600}
 .text:hover{color:#fff}
 
-/* Иллюстрация команды */
-.team-wrap{margin-top:34px}
-.team{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--line)}
-.img-alt-box{display:none;padding:24px;border:1px dashed var(--line);border-radius:20px;color:var(--muted);font-size:15px}
-
-/* Вкладки О школе */
+/* Вкладки О клубе */
 .tabs-wrap{margin-top:44px}
 .tabs-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
 .tab-btn{padding:11px 18px;border-radius:14px;border:1px solid var(--line);background:#101010;color:#dad6cf;font:600 14px var(--ui);transition:.2s}
@@ -334,7 +329,6 @@ footer{justify-content:space-between;flex-wrap:wrap;font:500 14.5px/1.4 var(--ui
   .ghost{font-size:26vw}
   section{padding:56px 0}
   h2,.split h2{font-size:clamp(26px,7.4vw,42px)}
-  .team{border-radius:16px}
   .sport-body,.doc-body{padding:4px 4px 20px 12px}
   .sport-meta div{grid-template-columns:1fr;gap:2px}
   .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;margin:20px 0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
@@ -368,7 +362,6 @@ html.a11y-on body{font-size:calc(1.0625rem * var(--fs-scale))}
 html.a11y-on p,html.a11y-on li,html.a11y-on dd,html.a11y-on dt,html.a11y-on .kpi-lbl,html.a11y-on .milestone p,html.a11y-on .leader-card h3,html.a11y-on .leader-contacts,html.a11y-on .org-node strong,html.a11y-on .org-node span,html.a11y-on .org-dept strong,html.a11y-on .org-dept span,html.a11y-on .coach-info h3,html.a11y-on .coach-meta,html.a11y-on .facility-addr,html.a11y-on .facility-list,html.a11y-on .step-card h3,html.a11y-on .step-card p,html.a11y-on .field label,html.a11y-on .field input,html.a11y-on .field select,html.a11y-on .check-field,html.a11y-on .helper-info,html.a11y-on .helper-ready pre,html.a11y-on .pdf-item-title,html.a11y-on .footnote,html.a11y-on .contacts-meta,html.a11y-on .footer-meta,html.a11y-on .demo-note,html.a11y-on .hero-trust{font-size:calc(15px * var(--fs-scale))}
 html.a11y-on .btn,html.a11y-on .tab-btn,html.a11y-on .filter-btn,html.a11y-on .footer-pill,html.a11y-on .sport-item summary,html.a11y-on .doc-item summary{font-size:calc(14px * var(--fs-scale))}
 html.a11y-no-img img{display:none!important}
-html.a11y-no-img .img-alt-box{display:block}
 html.a11y-on *{animation:none!important;transition:none!important;backdrop-filter:none!important;mix-blend-mode:normal!important;box-shadow:none!important;text-shadow:none!important}
 html.a11y-on .kpi-grid .card:hover,html.a11y-on .milestone:hover,html.a11y-on .leader-card:hover,html.a11y-on .org-node:hover,html.a11y-on .org-dept:hover,html.a11y-on .coach-card:hover,html.a11y-on .step-card:hover,html.a11y-on .facility-card:hover{transform:none!important}
 html.a11y-on .ghost{display:none!important}
@@ -444,7 +437,7 @@ html.a11y-on .schedule-row{border-color:var(--a11y-fg)!important}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="./assets/mark.svg" width="44" height="26" alt="">АТРИБУТ</a>
+    <a class="brand" href="#top"><img src="./assets/mark.svg" width="44" height="34" alt="">АТРИБУТ</a>
     <nav aria-label="Основная навигация">
       <a href="#club">О клубе</a>
       <a href="#sports">Виды спорта</a>
@@ -522,11 +515,6 @@ html.a11y-on .schedule-row{border-color:var(--a11y-fg)!important}
             <a class="text" href="#docs">Правила и условия клуба ↓</a>
           </div>
         </div>
-      </div>
-
-      <div class="team-wrap">
-        <img class="team" src="./assets/athletes.webp" width="1344" height="598" loading="lazy" decoding="async" alt="Боксёр, дзюдоистка в кимоно и волейболистка с мячом — направления спортклуба «Атрибут»">
-        <div class="img-alt-box">Иллюстрация: Боксёр, дзюдоистка в кимоно и волейболистка с мячом — направления спортклуба «Атрибут».</div>
       </div>
 
       <div class="tabs-wrap">
