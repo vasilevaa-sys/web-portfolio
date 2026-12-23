@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 96" width="264" height="96" role="img" aria-label="Твой здоровый выбор — доставка здорового питания">
+  <g transform="rotate(-3.2 132 48)">
+    <path d="M22 12 H88 C90 2 99 -2 108 2 C104 8 98 11 92 12 H242 C250 12 256 18 256 26 V60 C256 68 250 74 242 74 H22 C14 74 8 68 8 60 V26 C8 18 14 12 22 12 Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
+    <path d="M89 12 C90 4 97 0 105 3 C101 8 95 11 89 12 Z" fill="#FFFFFF"/>
+    <text x="132" y="39" text-anchor="middle" font-family="Geologica, Manrope, 'Arial Narrow', Arial, sans-serif" font-weight="800" font-size="24.5" letter-spacing="0.2" fill="#FFFFFF">ТВОЙ ЗДОРОВЫЙ</text>
+    <text x="132" y="65" text-anchor="middle" font-family="Geologica, Manrope, 'Arial Narrow', Arial, sans-serif" font-weight="800" font-size="24.5" letter-spacing="0.6" fill="#FFFFFF">ВЫБОР</text>
+    <text x="132" y="90" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="600" font-size="13.8" letter-spacing="0.2" fill="#FFFFFF">доставка здорового питания</text>
+  </g>
+</svg>
