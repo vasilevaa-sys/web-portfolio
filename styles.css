@@ -161,7 +161,7 @@ code {
 }
 
 .brand-logo {
-  height: 36px;
+  height: 32px;
   width: auto;
   display: block;
 }
@@ -1027,6 +1027,10 @@ code {
 }
 
 @media (max-width: 680px) {
+  .brand-logo {
+    height: 30px;
+  }
+
   .container {
     width: min(100% - 32px, var(--container));
   }
